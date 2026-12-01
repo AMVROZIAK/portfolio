@@ -55,6 +55,7 @@ h3{font-weight:700;font-size:24px;line-height:1.2}
 .skill p{margin:8px 0 0;color:var(--muted);font-size:16px}
 .featured{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:48px}
 .tag{display:inline-block;vertical-align:middle;margin-left:10px;padding:4px 12px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);font:600 14px/1.4 var(--body);letter-spacing:0}
+.stack{font:700 15px/1.4 var(--body);letter-spacing:.08em;margin:10px 0 0;color:var(--ink)}
 .featured .role{color:var(--muted);font-weight:600;margin:10px 0 24px}
 .featured ul{list-style:none;margin:0;padding:0}
 .featured li{padding:14px 0;border-top:1px solid var(--line)}
@@ -71,6 +72,8 @@ h3{font-weight:700;font-size:24px;line-height:1.2}
 .reels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 .reel{display:flex;flex-direction:column;justify-content:space-between;min-height:240px;padding:32px;border-radius:24px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:border-color .2s,transform .2s}
 .reel:hover{border-color:var(--accent);transform:translateY(-3px)}
+.sub{color:var(--muted);margin:14px 0 36px;font-size:18px}
+.trailers{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
 .vid{margin:0}.vid .frame{aspect-ratio:16/9;border-radius:24px;overflow:hidden;background:#000;border:1px solid var(--line)}.vid iframe{width:100%;height:100%;border:0;display:block}
 .vid figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 4px 0;font-size:16px}.vid figcaption b{font:700 20px var(--display)}.vid figcaption a{color:var(--muted)}.vid figcaption a:hover{color:var(--accent)}
 .play{width:56px;height:56px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
@@ -101,6 +104,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
       <a href="#work">Work</a>
       <a href="#showreel">Showreel</a>
       <a href="#about">Skills</a>
+      <a href="#music">Music</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -127,9 +131,9 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
     <div class="wrap">
       <h2>What I bring to a team</h2>
       <div class="skills">
-        <div class="skill"><h3>Sound design</h3><p>High-quality sound assets crafted for the game, not just the library.</p></div>
-        <div class="skill"><h3>Implementation</h3><p>Unreal Engine 5, FMOD and Unity. I handle the full integration myself.</p></div>
-        <div class="skill"><h3>Music</h3><p>Original scores and soundtracks, including seasonal event OSTs.</p></div>
+        <div class="skill"><h3>High-quality sound assets</h3></div>
+        <div class="skill"><h3>Implementation</h3><p>Unreal Engine 5 with MetaSounds, Wwise and FMOD. I handle full integration myself.</p></div>
+        <div class="skill"><h3>Music</h3><p>Original scores and soundtracks.</p></div>
         <div class="skill"><h3>Promo audio</h3><p>Sound design and custom scoring for ads and trailers.</p></div>
       </div>
     </div>
@@ -141,6 +145,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
       <article class="featured">
         <div>
           <h3>Beast Bumpers</h3>
+          <p class="stack"><strong>UNITY + FMOD</strong></p>
           <p class="role">Sound Designer and Composer</p>
           <ul>
             <li><strong>Audio library &amp; FMOD</strong><span>Custom audio library and end-to-end interactive system design in FMOD.</span></li>
@@ -158,6 +163,7 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
       <article class="featured flip">
         <div>
           <h3>Deepbound Dungeon <span class="tag">Unreleased</span></h3>
+          <p class="stack"><strong>UE5 METASOUNDS</strong></p>
           <p class="role">Technical Sound Designer</p>
           <ul>
             <li><strong>Sound architecture in UE5 MetaSounds</strong><span>Designing and building the audio architecture of the game in MetaSounds.</span></li>
@@ -168,6 +174,37 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
         </div>
         <div class="cover shot"><img src="assets/img/img3.jpg" alt="Deepbound Dungeon gameplay screenshot" width="1400" height="633" loading="lazy" style="object-position:50% 50%"><span class="cap">Deepbound Dungeon</span></div>
       </article>
+      <article class="featured">
+        <div>
+          <h3>Breaker Boy <span class="tag">Unreleased</span></h3>
+          <p class="stack"><strong>UE5 METASOUNDS</strong></p>
+          <p class="role">Saltwave Studio · Technical Sound Design</p>
+          <ul>
+            <li><strong>MetaSounds</strong><span>Designing and building the audio architecture of the game.</span></li>
+            <li><strong>Core gameplay audio</strong><span>Sound design for combat and enemies, the sounds players hear most.</span></li>
+            <li><strong>Blueprint implementation</strong><span>Implementing audio in Blueprints, with Diversion for version control.</span></li>
+          </ul>
+          <a class="btn primary" style="margin-top:28px;display:inline-block" href="https://www.instagram.com/saltwavegames/" target="_blank" rel="noopener">Learn more</a>
+        </div>
+        <div class="cover shot"><img src="assets/img/breaker-boy.jpg" alt="Breaker Boy gameplay screenshot" width="859" height="527" loading="lazy"><span class="cap">Breaker Boy</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="trailer">
+    <div class="wrap">
+      <h2>Trailer for PS Store &amp; Nintendo Switch Shop</h2>
+      <p class="sub">Audio assets for the promotional campaign of Bulb Boy 2: Jar of Despair.</p>
+      <div class="trailers">
+        <figure class="vid">
+          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/91feJlffZPQ?rel=0" title="Bulb Boy 2 PS5 trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption><b>PS Store trailer</b><a href="https://www.youtube.com/watch?v=91feJlffZPQ" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
+        </figure>
+        <figure class="vid">
+          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/7K44LIUkBSQ?rel=0" title="Bulb Boy 2 Nintendo Switch trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <figcaption><b>Nintendo Switch Shop trailer</b><a href="https://www.youtube.com/watch?v=7K44LIUkBSQ" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
@@ -184,6 +221,13 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
           <figcaption><b>Showreel 2</b><a href="https://www.youtube.com/watch?v=ieSkg4V7SKk" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
         </figure>
       </div>
+    </div>
+  </section>
+
+  <section id="music">
+    <div class="wrap">
+      <h2>Music</h2>
+      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/4ZvK5LOX4M5kQDNmfA6psg?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
   </section>
 

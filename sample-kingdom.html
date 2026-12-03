@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample Kingdom – Jakub Ambroziak</title>
+<meta name="description" content="Sample Kingdom: an offline sound-effects browser for game developers. Browse, slice, layer and drag royalty-free sounds into your DAW, Unity or Unreal.">
+<link rel="icon" href="assets/img/sk-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark; --bg:#000000; --surface:#0d0d0d; --ink:#F2F2F2; --muted:#9a9a9a; --line:#242424; --accent:#E6E6E6; --accent-ink:#000000; --wave:#6aa9ec;
+  --display:'Inter Tight','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --body:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:20}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.94),rgba(0,0,0,.96)),url(assets/img/blueprint-bg.jpg) center/cover no-repeat}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:700 20px var(--display);text-decoration:none;letter-spacing:-.01em}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;font-weight:500;font-size:16px;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover,nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+section{padding:96px 0}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.025em;line-height:1.02}
+h1{font-weight:800;font-size:clamp(42px,6.2vw,84px)}
+h2{font-weight:700;font-size:clamp(34px,5vw,56px);margin-bottom:40px}
+h3{font-weight:700;font-size:24px;line-height:1.2}
+.sub{color:var(--muted);margin:-24px 0 36px;font-size:18px;max-width:40em}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--ink);transition:transform .15s,background .2s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+
+.skhero{padding:72px 0 48px}
+.skhero .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:center}
+.skhero .logo{width:72px;height:72px;image-rendering:pixelated;border-radius:16px;border:1px solid var(--line);display:block;margin-bottom:28px}
+.skhero p.lead{max-width:30em;font-size:clamp(19px,2.2vw,24px);color:var(--muted);margin:24px 0 0}
+.skhero p.lead strong{color:var(--ink);font-weight:600}
+.shot{margin:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.shot img{width:100%;height:auto;display:block}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--line)}
+.skill{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
+.skill p{margin:8px 0 0;color:var(--muted);font-size:16px}
+
+.tour{display:grid;gap:24px}
+.tour figure{margin:0;display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:32px}
+.tour figure img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+.tour figcaption b{display:block;color:var(--ink);font:700 24px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:10px}
+.tour figcaption{color:var(--muted);font-size:16px}
+
+.dl{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:clamp(36px,7vw,80px)}
+.dl h2{margin-bottom:20px}
+.dl p{color:var(--muted);max-width:40em;margin:0}
+.dl .note{font-size:15px;margin-top:28px}
+footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
+
+.tile{display:none}
+@media (max-width:820px){
+  header{display:none}
+  .tile{display:block;position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:14px 20px;font:700 20px/1.2 var(--display);letter-spacing:-.01em}
+  .tile a{text-decoration:none}
+  .tile a::before{content:"\2190";margin-right:10px;color:var(--muted)}
+  h2{display:none}
+  .sub{margin-top:0}
+  html{scroll-padding-top:64px}
+  section{padding:56px 0}
+  .skhero{padding:32px 0 24px}
+  .skhero .grid{grid-template-columns:1fr}
+  .tour figure{grid-template-columns:1fr;padding:20px;gap:18px}
+  .btn{flex:1 1 100%;text-align:center}
+}
+html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}html.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<div class="tile" id="tile"><a href="index.html#sample-kingdom" id="tile-txt">Sample Kingdom</a></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="index.html">Jakub Ambroziak</a>
+    <nav aria-label="Main">
+      <a href="index.html#work">Work</a>
+      <a href="sample-kingdom.html" aria-current="page">Sample Kingdom</a>
+      <a href="index.html#showreel">Showreel</a>
+      <a href="index.html#about">Skills</a>
+      <a href="index.html#music">Music</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="skhero" data-tile="Sample Kingdom">
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <img class="logo" src="assets/img/sk-logo.png" alt="Sample Kingdom castle logo" width="72" height="72">
+          <h1>Sample Kingdom</h1>
+          <p class="lead">An <strong>offline sound-effects browser for game developers</strong>. Find the right sound, cut it, layer it and drag it straight into your DAW, Unity or Unreal.</p>
+          <div class="cta">
+            <a class="btn primary" href="https://sample-kingdom.itch.io/" target="_blank" rel="noopener">Get it on itch.io</a>
+            <a class="btn" href="#tour">Take the tour</a>
+          </div>
+        </div>
+        <figure class="shot"><img src="assets/img/sk-browse.jpg" alt="Sample Kingdom sound list with a waveform player and Stereo, Loop, Auto-snap, Drag and Render controls" width="1280" height="800"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" data-tile="Features">
+    <div class="wrap">
+      <h2 class="rv">Four rooms of the castle</h2>
+      <div class="skills">
+        <div class="skill rv"><h3>Garden</h3><p>Sample Kingdom sounds sorted by category. Free sounds included.</p></div>
+        <div class="skill rv"><h3>Library</h3><p>Add your own folders and search them in one place.</p></div>
+        <div class="skill rv"><h3>Forge</h3><p>Layer and cut clips into new sounds, plus a robot-voice generator.</p></div>
+        <div class="skill rv"><h3>Shop</h3><p>Paid packs on itch.io: SCI:FI UI, SCI:FI Weapon Toolkit and Cosy UI.</p></div>
+      </div>
+      <div class="skills" style="margin-top:48px">
+        <div class="skill rv"><h3>Slice with fades</h3><p>Drag across the waveform to pick a slice, with fades and auto-snap.</p></div>
+        <div class="skill rv"><h3>Loop</h3><p>Audition a slice on loop before you use it.</p></div>
+        <div class="skill rv"><h3>Drag-out</h3><p>Drop a sound straight into your DAW, Unity, Unreal or a folder.</p></div>
+        <div class="skill rv"><h3>Render to WAV</h3><p>Save your slice or Forge creation as a WAV file.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tour" data-tile="Tour">
+    <div class="wrap">
+      <h2 class="rv">A look inside</h2>
+      <div class="tour">
+        <figure class="rv"><img src="assets/img/sk-garden.jpg" alt="Garden view: sound categories growing on a pixel-art tree" width="1280" height="800" loading="lazy"><figcaption><b>Garden</b>Every category grows on the tree. Click one to open its sounds, drag to look around, scroll to zoom.</figcaption></figure>
+        <figure class="rv"><img src="assets/img/sk-forge.jpg" alt="Forge view: sample lanes, an anvil and the robot-voice generator panel" width="1600" height="907" loading="lazy"><figcaption><b>Forge</b>Drop samples onto the lanes, cut and layer them, then forge a new sound. The Voice tab turns text into robot voices.</figcaption></figure>
+        <figure class="rv"><img src="assets/img/sk-shop.jpg" alt="Shop view: sound pack covers on shelves next to a pixel-art knight" width="1600" height="907" loading="lazy"><figcaption><b>Shop</b>Browse the packs and their free sounds, then get the full packs on itch.io.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" data-tile="Download" style="padding-top:32px">
+    <div class="wrap">
+      <div class="dl">
+        <h2 class="rv">Get Sample Kingdom</h2>
+        <p>Windows desktop app, available as a portable .exe or an installer. All sounds are royalty-free for use in your games.</p>
+        <div class="cta"><a class="btn primary" href="https://sample-kingdom.itch.io/" target="_blank" rel="noopener">Get it on itch.io</a><a class="btn" href="index.html#contact">Contact me</a></div>
+        <p class="note">The app is not code-signed yet, so Windows SmartScreen or your antivirus may show a warning on first launch.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Jakub Ambroziak</div></footer>
+
+<script>
+(function(){
+  var t=document.getElementById('tile-txt');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ t.textContent=e.target.getAttribute('data-tile'); } });
+  },{rootMargin:'-64px 0px -60% 0px'});
+  document.querySelectorAll('[data-tile]').forEach(function(el){ io.observe(el); });
+})();
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>

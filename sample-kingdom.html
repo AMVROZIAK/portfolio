@@ -62,7 +62,12 @@ h3{font-weight:700;font-size:24px;line-height:1.2}
 .dl{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:clamp(36px,7vw,80px)}
 .dl h2{margin-bottom:20px}
 .dl p{color:var(--muted);max-width:40em;margin:0}
-.dl .note{font-size:15px;margin-top:28px}
+.dl .note{font-size:15px;margin-top:20px}
+.dl .note strong{color:var(--ink);font-weight:600}
+.dl .meta{font-size:15px;margin-top:16px}
+.dl .meta a{color:var(--ink)}
+.dlbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.dlbtn svg{width:18px;height:18px;flex:none;fill:currentColor}
 footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
 
 .tile{display:none}
@@ -78,6 +83,8 @@ footer{padding:40px 0 56px;color:var(--muted);font-size:15px}
   .skhero{padding:32px 0 24px}
   .skhero .grid{grid-template-columns:1fr}
   .tour figure{grid-template-columns:1fr;padding:20px;gap:18px}
+  .dl{padding:32px 20px}
+  .dlbtn{white-space:nowrap}
   .btn{flex:1 1 100%;text-align:center}
 }
 html.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -111,8 +118,8 @@ html.js .rv.in{opacity:1;transform:none}
           <h1>Sample Kingdom</h1>
           <p class="lead">An <strong>offline sound-effects browser for game developers</strong>. Find the right sound, cut it, layer it and drag it straight into your DAW, Unity or Unreal.</p>
           <div class="cta">
-            <a class="btn primary" href="https://sample-kingdom.itch.io/" target="_blank" rel="noopener">Get it on itch.io</a>
-            <a class="btn" href="#tour">Take the tour</a>
+            <a class="btn primary dlbtn" href="https://github.com/AMVROZIAK/sample-kingdom/releases/latest/download/Sample-Kingdom-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5 10.5 3.4v8H3zM11.5 3.3 21 2v9.4h-9.5zM3 12.4h7.5v8.2L3 19.5zM11.5 12.4H21V22l-9.5-1.3z"/></svg>Download for Windows</a>
+            <a class="btn" href="https://sample-kingdom.itch.io/" target="_blank" rel="noopener">Get it on itch.io</a>
           </div>
         </div>
         <figure class="shot"><video class="loopvid" src="assets/video/sk-browse.mp4" poster="assets/img/sk-browse.jpg" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Listening to sounds, selecting a slice on the waveform and turning on Loop"></video></figure>
@@ -153,9 +160,10 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="wrap">
       <div class="dl">
         <h2 class="rv">Get Sample Kingdom</h2>
-        <p>Windows desktop app, available as a portable .exe or an installer. All sounds are royalty-free for use in your games.</p>
-        <div class="cta"><a class="btn primary" href="https://sample-kingdom.itch.io/" target="_blank" rel="noopener">Get it on itch.io</a><a class="btn" href="index.html#contact">Contact me</a></div>
-        <p class="note">The app is not code-signed yet, so Windows SmartScreen or your antivirus may show a warning on first launch.</p>
+        <p>Windows installer, always the latest version. The app works fully offline, and all sounds are royalty-free for use in your games. Sound packs are sold on itch.io.</p>
+        <div class="cta"><a class="btn primary dlbtn" href="https://github.com/AMVROZIAK/sample-kingdom/releases/latest/download/Sample-Kingdom-Setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4.5 10.5 3.4v8H3zM11.5 3.3 21 2v9.4h-9.5zM3 12.4h7.5v8.2L3 19.5zM11.5 12.4H21V22l-9.5-1.3z"/></svg>Download for Windows</a><a class="btn" href="https://sample-kingdom.itch.io/" target="_blank" rel="noopener">Get it on itch.io</a></div>
+        <p class="meta">Windows 10/11 · 64-bit · <span data-release="size">~82 MB</span> · <span data-release="version">v0.2.0</span> · <a href="https://github.com/AMVROZIAK/sample-kingdom/releases">All versions</a></p>
+        <p class="note">The installer is not code-signed yet. Windows SmartScreen may show “Windows protected your PC”: click <strong>More info</strong>, then <strong>Run anyway</strong>. Some antivirus tools (for example Avast) may flag a new unsigned app too.</p>
       </div>
     </div>
   </section>

@@ -47,7 +47,7 @@ h3{font-weight:700;font-size:24px;line-height:1.2}
 .skhero p.lead{max-width:30em;font-size:clamp(19px,2.2vw,24px);color:var(--muted);margin:24px 0 0}
 .skhero p.lead strong{color:var(--ink);font-weight:600}
 .shot{margin:0;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
-.shot img{width:100%;height:auto;display:block}
+.shot img,.shot video{width:100%;height:auto;display:block}
 
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:1px solid var(--line)}
 .skill{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
@@ -55,7 +55,7 @@ h3{font-weight:700;font-size:24px;line-height:1.2}
 
 .tour{display:grid;gap:24px}
 .tour figure{margin:0;display:grid;grid-template-columns:1.6fr 1fr;gap:40px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:32px}
-.tour figure img{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
+.tour figure video{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
 .tour figcaption b{display:block;color:var(--ink);font:700 24px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:10px}
 .tour figcaption{color:var(--muted);font-size:16px}
 
@@ -115,7 +115,7 @@ html.js .rv.in{opacity:1;transform:none}
             <a class="btn" href="#tour">Take the tour</a>
           </div>
         </div>
-        <figure class="shot"><img src="assets/img/sk-browse.jpg" alt="Sample Kingdom sound list with a waveform player and Stereo, Loop, Auto-snap, Drag and Render controls" width="1280" height="800"></figure>
+        <figure class="shot"><video class="loopvid" src="assets/video/sk-browse.mp4" poster="assets/img/sk-browse.jpg" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Listening to sounds, selecting a slice on the waveform and turning on Loop"></video></figure>
       </div>
     </div>
   </section>
@@ -142,9 +142,9 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="wrap">
       <h2 class="rv">A look inside</h2>
       <div class="tour">
-        <figure class="rv"><img src="assets/img/sk-garden.jpg" alt="Garden view: sound categories growing on a pixel-art tree" width="1280" height="800" loading="lazy"><figcaption><b>Garden</b>Every category grows on the tree. Click one to open its sounds, drag to look around, scroll to zoom.</figcaption></figure>
-        <figure class="rv"><img src="assets/img/sk-forge.jpg" alt="Forge view: sample lanes, an anvil and the robot-voice generator panel" width="1600" height="907" loading="lazy"><figcaption><b>Forge</b>Drop samples onto the lanes, cut and layer them, then forge a new sound. The Voice tab turns text into robot voices.</figcaption></figure>
-        <figure class="rv"><img src="assets/img/sk-shop.jpg" alt="Shop view: sound pack covers on shelves next to a pixel-art knight" width="1600" height="907" loading="lazy"><figcaption><b>Shop</b>Browse the packs and their free sounds, then get the full packs on itch.io.</figcaption></figure>
+        <figure class="rv"><video class="loopvid" src="assets/video/sk-garden.mp4" poster="assets/img/sk-garden.jpg" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Garden: opening the UI category on the pixel-art tree, then its Sci-Fi sounds"></video><figcaption><b>Garden</b>Every category grows on the tree. Click one to open its sounds, drag to look around, scroll to zoom.</figcaption></figure>
+        <figure class="rv"><video class="loopvid" src="assets/video/sk-forge.mp4" poster="assets/img/sk-forge.jpg" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Forge: typing a line into the robot-voice generator, adding it to the lanes and forging a new sound"></video><figcaption><b>Forge</b>Drop samples onto the lanes, cut and layer them, then forge a new sound. The Voice tab turns text into robot voices.</figcaption></figure>
+        <figure class="rv"><video class="loopvid" src="assets/video/sk-shop.mp4" poster="assets/img/sk-shop.jpg" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Shop: the doors open on a pixel-art knight and pack shelves, then the SCI:FI Weapon Toolkit pack page"></video><figcaption><b>Shop</b>Browse the packs and their free sounds, then get the full packs on itch.io.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -176,6 +176,14 @@ html.js .rv.in{opacity:1;transform:none}
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+})();
+(function(){
+  var vids=document.querySelectorAll('video.loopvid');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ vids.forEach(function(v){ v.removeAttribute('autoplay'); v.pause(); }); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ var p=e.target.play(); if(p&&p.catch) p.catch(function(){}); } else { e.target.pause(); } });
+  },{threshold:.25});
+  vids.forEach(function(v){ io.observe(v); });
 })();
 </script>
 </body>

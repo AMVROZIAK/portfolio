@@ -1,0 +1,122 @@
+[
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Button_004.wav"
+ },
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Button_018.wav"
+ },
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Coin_Particle_004.wav"
+ },
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Dialogue_VO_Agathe_003.wav"
+ },
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Dialogue_VO_Frank_004.wav"
+ },
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Dialogue_VO_Frank_006.wav"
+ },
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Dialogue_VO_Jacob_002.wav"
+ },
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Item_Select_001.wav"
+ },
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Notification_008.wav"
+ },
+ {
+  "pack": "cosy-ui",
+  "file": "SFX_Positive_Feedback_008.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_click_01.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_click_06.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_hover_03.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_negative_03.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_popup_close_01.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_popup_open_01.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_positive_01.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_positive_05.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_weapon_aim_in.wav"
+ },
+ {
+  "pack": "scifi-ui",
+  "file": "UI_weapon_glitch_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "GL_explosion_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "blaster_shoot_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "heavyMG_shoot_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "impact_kinetic_heavy_shield_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "laser_shoot_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "plasma_shoot_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "reload_full_sequence_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "smg_shoot_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "system_weapon_energy_charge_01.wav"
+ },
+ {
+  "pack": "scifi-weapon-toolkit",
+  "file": "weapon_handle_pickup_01.wav"
+ }
+]

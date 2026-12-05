@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge demo – Sample Kingdom</title>
+<meta name="description" content="Try the Sample Kingdom Forge in your browser: layer free sounds into a new sound effect.">
+<link rel="icon" href="assets/img/sk-logo.png">
+<link rel="stylesheet" href="assets/forge-demo/fonts.css">
+<link rel="stylesheet" href="assets/forge-demo/style.css">
+<style>
+  body { display: flex; flex-direction: column; height: 100vh; }
+  .demo-bar { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-bottom: 2px solid var(--line); font-size: 14px; }
+  .demo-bar b { font-family: var(--px-display); font-weight: 400; text-transform: uppercase; letter-spacing: .02em; }
+  .demo-bar .demo-tip { color: var(--muted); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .demo-bar a.toast-action { text-decoration: none; color: var(--fg); }
+  .content { flex: 1; }
+  .demo-small { display: none; padding: 32px 20px; text-align: center; color: var(--muted); }
+  @media (max-width: 759px) {
+    .demo-small { display: block; }
+    .content, .demo-bar .demo-tip { display: none; }
+  }
+</style>
+</head>
+<body data-theme="night">
+  <div class="demo-bar">
+    <b>Forge demo</b>
+    <span class="demo-tip">Drag sounds from the list onto the lanes, trim the edges, drag the top corners for fades, scroll on a clip for volume, then FORGE! &nbsp;·&nbsp; Space = play</span>
+    <a id="demo-get" class="toast-action" href="sample-kingdom.html#download" target="_top">Get the app</a>
+  </div>
+  <p class="demo-small">The Forge needs a bigger screen. Open this page on a computer, or watch the video on the Sample Kingdom page.</p>
+  <main class="content">
+    <div class="content-body tree-mode">
+      <section id="tab-forge" class="tab-panel"></section>
+    </div>
+  </main>
+  <div id="toast" class="toast" hidden></div>
+  <script src="assets/forge-demo/icons.js"></script>
+  <script>applyPixelIcons();</script>
+  <script src="assets/forge-demo/forge.js"></script>
+  <script src="assets/forge-demo/demo.js"></script>
+</body>
+</html>

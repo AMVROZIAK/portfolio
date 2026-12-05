@@ -58,6 +58,15 @@ h3{font-weight:700;font-size:24px;line-height:1.2}
 .tour figure video{width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)}
 .tour figcaption b{display:block;color:var(--ink);font:700 24px/1.2 var(--display);letter-spacing:-.02em;margin-bottom:10px}
 .tour figcaption{color:var(--muted);font-size:16px}
+.try-lead{color:var(--muted);max-width:760px}
+.try-box{border:1px solid var(--line);border-radius:28px;overflow:hidden;background:#000;height:min(760px,82vh)}
+.try-box iframe{width:100%;height:100%;border:0;display:block}
+.try-start{all:unset;position:relative;display:block;width:100%;height:100%;cursor:pointer}
+.try-start img{width:100%;height:100%;object-fit:cover;display:block;opacity:.35}
+.try-start .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--accent);color:var(--accent-ink)}
+.try-start:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.try-small{display:none;color:var(--muted)}
+@media (max-width:759px){.try-box,.try-lead{display:none}.try-small{display:block}}
 
 .dl{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:clamp(36px,7vw,80px)}
 .dl h2{margin-bottom:20px}
@@ -160,6 +169,17 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
   </section>
 
+  <section id="try" data-tile="Try the Forge" style="padding-top:32px">
+    <div class="wrap">
+      <h2 class="rv">Try the Forge in your browser</h2>
+      <p class="try-lead rv">The real Forge from the app, with 30 free sounds. Drag sounds onto the lanes, trim and layer them, then hit FORGE!. The app adds your own sound folders, saving to WAV, drag-out into your DAW or engine, and the robot-voice generator.</p>
+      <div class="try-box rv">
+        <button type="button" class="try-start" id="try-start"><img src="assets/img/sk-forge.jpg" alt="" width="1280" height="770" loading="lazy"><span class="btn primary">Start the Forge demo</span></button>
+      </div>
+      <p class="try-small">The demo needs a computer screen. On a phone, watch the Forge video above.</p>
+    </div>
+  </section>
+
   <section id="download" data-tile="Download" style="padding-top:32px">
     <div class="wrap">
       <div class="dl">
@@ -197,6 +217,15 @@ html.js .rv.in{opacity:1;transform:none}
     es.forEach(function(e){ if(e.isIntersecting){ var p=e.target.play(); if(p&&p.catch) p.catch(function(){}); } else { e.target.pause(); } });
   },{threshold:.25});
   vids.forEach(function(v){ io.observe(v); });
+})();
+(function(){
+  var b=document.getElementById('try-start');
+  if(!b) return;
+  b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='forge-demo.html'; f.title='Sample Kingdom Forge demo'; f.allow='autoplay';
+    b.replaceWith(f); f.focus();
+  });
 })();
 </script>
 </body>

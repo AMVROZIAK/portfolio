@@ -635,7 +635,7 @@
       ruler.height = Math.round(h * dpr);
       const g = ruler.getContext('2d');
       g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      g.fillStyle = fg;
+      g.fillStyle = css('--ruler') || fg; // Ultra Dark: przygaszona linijka
       g.fillRect(0, 0, w, h);
       if (range) {
         // zakres: odwrocone kolory na linijce
@@ -643,7 +643,7 @@
         g.fillStyle = css('--red');
         g.fillRect(x0, h - 5, x1 - x0, 5);
       }
-      g.fillStyle = bg;
+      g.fillStyle = css('--ruler-ink') || bg;
       g.font = `10px ${css('--px') || 'monospace'}`;
       g.textBaseline = 'middle';
       const step = viewDur > 8 ? 1 : viewDur > 4 ? 0.5 : 0.1;

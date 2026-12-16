@@ -22,10 +22,10 @@
   }
 </style>
 </head>
-<body data-theme="night">
+<body data-theme="night" data-font="mixed">
   <div class="demo-bar">
     <b>Forge demo</b>
-    <span class="demo-tip">Drag sounds from the list onto the lanes, trim the edges, drag the top corners for fades, scroll on a clip for volume, then FORGE! &nbsp;·&nbsp; Space = play</span>
+    <span class="demo-tip">Drag sounds from the list onto the lanes, trim the edges, pour a potion from the cabinet (P), then FORGE! &nbsp;·&nbsp; Space = play</span>
     <a id="demo-get" class="toast-action" href="sample-kingdom.html#download" target="_top">Get the app</a>
   </div>
   <p class="demo-small">The Forge needs a bigger screen. Open this page on a computer, or watch the video on the Sample Kingdom page.</p>
@@ -37,6 +37,9 @@
   <div id="toast" class="toast" hidden></div>
   <script src="assets/forge-demo/icons.js"></script>
   <script>applyPixelIcons();</script>
+  <script>window.SK_POTIONS_URL = 'assets/forge-demo/potions.js';</script>
+  <script src="assets/forge-demo/potions.js"></script>
+  <script src="assets/forge-demo/potion-art.js"></script>
   <script src="assets/forge-demo/forge.js"></script>
   <script src="assets/forge-demo/demo.js"></script>
 </body>

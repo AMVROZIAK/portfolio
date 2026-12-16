@@ -59,22 +59,30 @@
   async function mix(req) {
     const bufs = await Promise.all(req.clips.map((c) => decode(c.path)));
     const rate = bufs[0].sampleRate; // decodeAudioData daje jedna czestotliwosc (kontekstu)
-    const channels = bufs.some((b) => b.numberOfChannels > 1) ? 2 : 1;
+    const wet = (c) => Array.isArray(c.fx) && c.fx.length > 0 && !!window.SKPotions; // polany mikstura: zawsze stereo
+    const channels = bufs.some((b) => b.numberOfChannels > 1) || req.clips.some(wet) ? 2 : 1;
     const range = req.range || null;
     const t0 = range ? range.start : Math.min(...req.clips.map((c) => c.at));
     let total = range ? Math.max(1, Math.round((range.end - range.start) * rate)) : 0;
-    const parts = req.clips.map((c, k) => {
-      const b = bufs[k];
-      const from = Math.min(b.length - 1, Math.round(c.start * rate));
-      const to = Math.min(b.length, Math.max(from + 1, Math.round(c.end * rate)));
+    const parts = await Promise.all(req.clips.map(async (c, k) => {
+      const b = bufs[k], r = c.rate > 0 ? c.rate : 1;
+      const a = c.reverse ? Math.max(0, b.duration - c.end) : c.start, z = c.reverse ? Math.max(0, b.duration - c.start) : c.end;
+      const from = Math.min(b.length - 1, Math.round(a * rate));
+      const to = Math.min(b.length, Math.max(from + 1, Math.round(z * rate)));
       let ch = [];
       for (let i = 0; i < Math.min(2, b.numberOfChannels); i++) ch.push(b.getChannelData(i).slice(from, to));
+      if (c.reverse) for (const d of ch) d.reverse();
+      if (Math.abs(r - 1) > 1e-6) ch = ch.map((d) => Float32Array.from({ length: Math.max(1, Math.round(d.length / r)) }, (_, i) => {
+        const p = i * r, n = Math.floor(p), f = p - n;
+        return (d[n] || 0) * (1 - f) + (d[n + 1] || 0) * f;
+      }));
       fades(ch, rate, Math.max(c.fadeIn || 0, 0.0005), Math.max(c.fadeOut || 0, 0.005));
+      if (wet(c)) ch = (await window.SKPotions.applyAsync(ch, rate, c.fx)).chans;
       if (channels === 2 && ch.length === 1) ch = [ch[0], ch[0]];
       const offset = Math.round((c.at - t0) * rate);
       if (!range) total = Math.max(total, offset + ch[0].length);
       return { ch, offset, g: Math.pow(10, (Number(c.gain) || 0) / 20) };
-    });
+    }));
     const out = [];
     for (let c = 0; c < channels; c++) out.push(new Float32Array(total));
     for (const { ch, offset, g } of parts) {

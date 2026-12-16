@@ -24,6 +24,20 @@ body[data-theme='night'],
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Domyslna (mixed): teksty i opisy czytelna czcionka, pikselowa tylko w naglowkach, przyciskach i etykietach */
+body[data-font='mixed'] {
+  --px: 'Google Sans Flex Variable', 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* liczby i drobne podpisy: czytelna czcionka (piksele zostaja w naglowkach i na przyciskach) */
+body[data-font='mixed'] :is(.forge-time, .forge-lane-no, .forge-mix-val, .forge-badge, .forge-pour-tip, .forge-volume-label, .forge-group-count, .row-section-count) {
+  font-family: var(--px);
+  font-weight: 550;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 /* Czcionka (Settings -> Appearance / Font): cienki IBM Plex Mono zamiast pikselowej */
 body[data-font='plex'] {
   --px: 'IBM Plex Mono', monospace;
@@ -35,6 +49,19 @@ body[data-font='plex'] {
 body[data-font='plex'] :is(.tree-fit, .nav-label, .crumbs, .tile-label, .badge, .table-head, .drop-title, .drag-chip, .settings-title) {
   font-weight: 400;
   letter-spacing: 0.08em;
+}
+
+/* Google Sans Flex: gladka, zmienna (variable) czcionka bezszeryfowa */
+body[data-font='gsflex'] {
+  --px: 'Google Sans Flex Variable', 'Helvetica Neue', Arial, sans-serif;
+  --px-display: 'Google Sans Flex Variable', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+
+body[data-font='gsflex'] :is(.tree-fit, .nav-label, .crumbs, .tile-label, .badge, .table-head, .drop-title, .drag-chip, .settings-title) {
+  font-weight: 550;
+  letter-spacing: 0.04em;
 }
 
 /* Motywy (Settings -> Appearance / Themes) */
@@ -62,7 +89,7 @@ body[data-theme='ultra'],
   --bg: #000;
   --panel: #09090a;
   --fg: #8d8d92;
-  --muted: #5d5d62;
+  --muted: #7a7a80; /* min. 4.5:1 na czarnym (WCAG AA) */
   --faint: #3b3b3f;
   --line: #151517;
   --shadow: #0f0f11;
@@ -302,7 +329,7 @@ button:focus-visible {
   width: 112px;
   margin-bottom: 36px;
   opacity: 0;
-  animation: fade-up 1s var(--ease) 0.15s forwards;
+  animation: fade-up 0.6s var(--ease) forwards;
 }
 
 .splash-title {
@@ -311,7 +338,38 @@ button:focus-visible {
   letter-spacing: 0.08em;
   text-align: center;
   opacity: 0;
-  animation: splash-fade 1.2s var(--ease) 0.8s forwards;
+  animation: splash-fade 0.8s var(--ease) 0.25s forwards;
+}
+
+/* Pasek ladowania pod napisem: pojawia sie dopiero, gdy start trwa dluzej niz chwile */
+.splash-loading {
+  height: 8px;
+  margin-top: 28px;
+  opacity: 0;
+  animation: splash-fade 0.5s var(--ease) 1.1s forwards;
+  transition: opacity 0.3s var(--ease);
+}
+#splash.loaded .splash-loading { opacity: 0; animation: none; }
+.splash-bar {
+  display: block;
+  position: relative;
+  width: 160px;
+  height: 8px;
+  overflow: hidden;
+  border: 2px solid var(--edge, var(--fg));
+  box-sizing: content-box;
+}
+.splash-bar span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40px;
+  background: var(--fg);
+  animation: splash-bar 1.1s var(--ease) infinite alternate;
+}
+@keyframes splash-bar {
+  from { left: 0; }
+  to { left: 120px; }
 }
 
 /* fade-in "schodkowy", jak w starych grach */
@@ -420,7 +478,7 @@ button:focus-visible {
 
 .welcome-foot {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   text-align: center;
 }
 
@@ -675,9 +733,39 @@ body.ready .app {
   padding: 14px 4px 6px;
   color: var(--faint);
   font-family: var(--px-display);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+/* "Packs": klik zwija paczki do tej jednej pozycji */
+.nav-fold {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 10px 5px 6px;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+}
+.nav-fold[hidden],
+.folders[hidden] { display: none; }
+.nav-fold:hover { color: var(--fg); }
+.nav-fold .fold-name { flex: 1; }
+.fold-arrow {
+  flex: none;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  border-bottom: 0;
+}
+.nav-fold[aria-expanded='false'] .fold-arrow { transform: rotate(-90deg); }
+
+/* dzwiek przeciagany z fali / listy nad zakladka Forge */
+.nav-item.drop-target {
+  color: var(--bg);
+  background: var(--fg);
+  border-color: var(--fg);
 }
 
 .nav,
@@ -733,6 +821,45 @@ body.ready .app {
   font-size: 13px;
   opacity: 0.7;
   font-variant-numeric: tabular-nums;
+}
+
+/* Folder w Library + "×" (usun z listy), widoczne po najechaniu albo z klawiatury */
+.folder-wrap {
+  position: relative;
+}
+
+.folder-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  bottom: 2px;
+  width: 24px;
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  line-height: 1;
+  color: var(--fg);
+  background: var(--bg);
+  border: 2px solid var(--line);
+}
+
+.folder-wrap:hover .folder-remove,
+.folder-remove:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.folder-wrap:hover .folder-count {
+  visibility: hidden;
+}
+
+.folder-remove:hover {
+  color: var(--bg);
+  background: var(--fg);
+  border-color: var(--fg);
 }
 
 .folder.pack .pack-thumb {
@@ -930,99 +1057,179 @@ body.ready .app {
     linear-gradient(#000, #000) 100% 100% / 12px 12px no-repeat;
 }
 
-/* polki */
+/* gora: wyrozniona paczka i reszta oferty; dol (--band): darmowe paczki, rycerz i lada */
 .shop-shelves {
   position: absolute;
-  top: 9%;
-  left: 5%;
-  width: 50%;
+  inset: 10px 10px var(--band, 0px);
   display: flex;
   flex-direction: column;
-  gap: 6%;
-  height: 62%;
+  gap: 18px;
+  padding: 12px 16px 10px;
+  overflow: hidden;
 }
-
-.shop-shelf {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  justify-content: flex-end;
-  min-height: 0;
-}
-
-.shop-shelf-items {
-  display: flex;
-  gap: 28px;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 4%;
-}
-
-.shop-plank {
-  position: relative;
-  height: 14px;
-}
-
-.shop-plank-wood {
-  display: block;
-  width: 100%;
-  height: 14px;
-  image-rendering: pixelated;
-}
-
-.shop-bracket {
+.shop-scene.scrolls .shop-shelves { overflow-y: auto; } /* bez scrollbar-width: wylaczalby pasek w kolorach motywu */
+.shop-shelves::-webkit-scrollbar { width: 10px; }
+.shop-floor {
   position: absolute;
-  top: 14px;
-  width: 15px;
-  height: 21px;
-  image-rendering: pixelated;
+  left: 26px;
+  right: calc(100% - var(--counter-left, 100%) + 20px);
+  bottom: 26px;
+  height: calc(var(--band, 0px) - 36px);
 }
+.shop-section { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.shop-section.featured { flex: 1 0 auto; min-height: 260px; }
+.shop-section.free { height: 100%; }
+.shop-section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.shop-section-head h2 { margin: 0; font-family: var(--px-display); font-size: 15px; font-weight: 400; text-transform: uppercase; }
+.shop-section-head span { overflow: hidden; color: var(--muted); font-size: 12px; white-space: nowrap; text-overflow: ellipsis; }
+.shop-grid { display: grid; flex: 1; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); grid-auto-rows: 200px; gap: 12px; min-height: 0; }
+.shop-section.featured .shop-grid { grid-template-columns: 1.25fr 1fr 0.9fr; grid-template-rows: 1fr 1fr; grid-auto-rows: auto; }
+.shop-section.featured .shop-grid > * { grid-row: span 2; }
+.shop-section.featured .shop-grid > .small { grid-row: span 1; }
+.shop-section.featured .shop-grid[data-n='2'] { grid-template-columns: 1.25fr 1fr; }
+.shop-section.featured .shop-grid[data-n='1'] { grid-template-columns: 1fr; }
+.shop-floor .shop-grid { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; grid-auto-rows: auto; }
 
-.shop-bracket.left { left: 8%; transform: scaleX(-1); }
-.shop-bracket.right { right: 8%; }
+/* waskie okno: same paczki na cala szerokosc, z przewijaniem */
+.shop-scene.compact .shop-keeper,
+.shop-scene.compact .shop-counter,
+.shop-scene.compact .shop-props,
+.shop-scene.compact .shop-bubble,
+.shop-scene.compact .shop-floor { display: none; }
+.shop-scene.compact .shop-shelves { bottom: 10px; padding-bottom: 18px; }
+.shop-scene.compact .shop-section { flex: none; min-height: 0; height: auto; }
+.shop-scene.compact .shop-section .shop-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); grid-template-rows: none; grid-auto-rows: 190px; }
+.shop-scene.compact .shop-section .shop-grid > * { grid-row: auto; }
+.shop-scene.compact .shop-section.featured .shop-grid { grid-template-rows: 250px; }
+.shop-scene.compact .shop-tile.hero { grid-column: 1 / -1; }
+.shop-section.all .shop-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 230px; }
 
+/* pasek nad sklepem: szukanie + filtry */
+.shop-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.shop-search {
+  flex: 1 1 260px;
+  min-width: 0;
+  max-width: 420px;
+  padding: 8px 12px;
+  border: 2px solid var(--edge, var(--fg));
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 13px;
+}
+.shop-search:focus { outline: 2px solid var(--red); outline-offset: 2px; }
+.shop-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.shop-chip {
+  padding: 6px 10px;
+  border: 2px solid var(--edge, var(--fg));
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.shop-chip:hover { color: var(--fg); }
+.shop-chip[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+
+/* kafel paczki: okladka, pod nia nazwa i cena */
+.shop-tile {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 2px solid var(--edge, var(--fg));
+  box-shadow: 4px 4px 0 var(--shadow);
+  animation: shop-box-in 0.45s var(--ease) both;
+}
+.shop-tile:hover,
+.shop-tile:has(.shop-box:focus-visible) { outline: 3px solid var(--red); outline-offset: 1px; }
 .shop-box {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  align-items: flex-start;
-  max-width: 150px;
-  padding: 0 0 6px;
-  color: var(--muted);
-  text-align: left;
-  animation: shop-box-in 0.5s var(--ease) both;
-  transition: transform 0.15s var(--ease);
-}
-
-.shop-box-art {
-  width: 128px;
-  height: 80px;
-  border: 2px solid var(--edge, var(--fg));
-  box-shadow: 4px 4px 0 var(--shadow);
-}
-
-.shop-box:hover {
+  width: 100%;
+  height: 100%;
+  padding: 0;
   color: var(--fg);
-  transform: translateY(-6px);
+  text-align: left;
 }
-
-.shop-box:hover .shop-box-art {
-  outline: 2px solid var(--red);
-  outline-offset: 2px;
-}
-
-.shop-box-name {
-  max-width: 150px;
+.shop-box:focus-visible { outline: none; }
+.shop-box-view {
+  position: relative;
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
   overflow: hidden;
-  font-size: 12px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  background: repeating-linear-gradient(var(--cover-a) 0 var(--line, 2px), var(--cover-b) var(--line, 2px) calc(var(--line, 2px) * 2)) 0 var(--line-y, 0) / 100% calc(var(--line, 2px) * 2);
 }
-
-.shop-box-free {
-  color: var(--faint);
-  font-size: 11px;
+.shop-box-art { position: absolute; inset: 0; display: block; margin: auto; } /* nie rozpycha kafla */
+.shop-box-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 52px;
+  padding: 0 12px;
+  border-top: 2px solid var(--edge, var(--fg));
+  background: var(--bg);
 }
+.shop-box-left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.shop-box-left > span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.shop-box-name { font-size: 14px; }
+.shop-tile.hero .shop-box-name { font-size: 16px; }
+.shop-box-free { color: var(--muted); font-size: 12px; }
+.shop-box-tag { position: absolute; top: 8px; left: 8px; padding: 3px 8px; background: #fff; color: #000; font-size: 12px; }
+.shop-box-price { flex: none; font-family: var(--px-display); font-size: 16px; }
+.shop-tile.hero .shop-box-price { font-size: 22px; }
+.shop-box-play {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+}
+.shop-box-play .px-icon { width: 14px; height: 14px; }
+.shop-scene.compact .shop-tile:not(.hero) .shop-box-play,
+.shop-tile.small .shop-box-play { top: 6px; right: 6px; width: 26px; height: 26px; }
+.shop-tile.small .shop-box-play .px-icon { width: 12px; height: 12px; }
+.shop-box-play:hover,
+.shop-tile.playing .shop-box-play { background: #fff; color: #000; }
+.shop-tile:has(.shop-box-get) .shop-box-foot { padding-right: 78px; }
+/* darmowa paczka: zielony kafelek FREE w rogu, na cala wysokosc stopki */
+.shop-box-get {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 70px;
+  height: 52px;
+  border: 2px solid var(--edge, var(--fg));
+  border-width: 2px 0 0 2px;
+  background: #5fd37a;
+  color: #000;
+  font-family: var(--px-display);
+  font-size: 16px;
+  text-transform: uppercase;
+}
+.shop-tile.hero .shop-box-get { width: 104px; font-size: 22px; }
+.shop-tile.hero:has(.shop-box-get) .shop-box-foot { padding-right: 116px; }
+.shop-box-get:hover,
+.shop-box-get:focus-visible { background: #8cf0a3; }
+.shop-box-get:disabled { opacity: 0.6; }
+/* "Get it free" na stronie paczki: ta sama zielen */
+.btn-primary.shop-claim { background: #5fd37a; border-color: #5fd37a; color: #000; }
+.btn-primary.shop-claim:hover { background: #8cf0a3; border-color: #8cf0a3; }
 
 @keyframes shop-box-in {
   from { opacity: 0; transform: translateY(-40px); }
@@ -1055,8 +1262,8 @@ body.ready .app {
   background: var(--bg);
   box-shadow: 4px 4px 0 var(--shadow);
   font-family: var(--px-display);
-  font-size: 16px;
-  white-space: nowrap;
+  font-size: 14px;
+  line-height: 1.3;
   text-transform: uppercase;
   animation: shop-pop 0.35s var(--ease) 1.65s both;
 }
@@ -1177,7 +1384,7 @@ body.ready .app {
   to { transform: rotateY(100deg); opacity: 0.2; }
 }
 
-.shop-scene.still .shop-box,
+.shop-scene.still .shop-tile,
 .shop-scene.still .shop-keeper,
 .shop-scene.still .shop-bubble {
   animation: none;
@@ -1336,7 +1543,7 @@ body.ready .app {
   border: 2px solid var(--faint);
   color: var(--muted);
   font-family: var(--px-display);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
 }
 
@@ -1474,9 +1681,9 @@ body.ready .app {
 
 .table-head {
   height: 34px;
-  color: var(--faint);
+  color: var(--muted);
   font-family: var(--px-display);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   border-bottom: 2px solid var(--edge, var(--fg));
 }
@@ -1505,6 +1712,36 @@ body.ready .app {
 
 .row.playable:active {
   cursor: grabbing;
+}
+
+/* przesluchane w tej sesji: przygaszone (aktywny wiersz wyglada normalnie) */
+.row.heard:not(.active) > * {
+  opacity: 0.42;
+}
+.row.heard:not(.active):hover > * {
+  opacity: 0.7;
+}
+
+/* Ctrl / Shift + klik: kilka plikow do przeciagniecia razem */
+.row.picked:not(.active) {
+  box-shadow: inset 4px 0 0 var(--red);
+  background: color-mix(in srgb, var(--fg) 12%, transparent);
+}
+.row.picked:not(.active) > * { opacity: 1; }
+
+.pick-badge {
+  position: fixed;
+  left: 50%;
+  bottom: 150px;
+  translate: -50% 0;
+  z-index: 40;
+  padding: 6px 12px;
+  background: var(--bg);
+  color: var(--fg);
+  border: 2px solid var(--red);
+  box-shadow: 4px 4px 0 var(--shadow);
+  font-size: 13px;
+  pointer-events: none;
 }
 
 .row.active,
@@ -1671,6 +1908,31 @@ body.ready .app {
   background-image: repeating-linear-gradient(90deg, color-mix(in srgb, var(--fg) 10%, transparent) 0 2px, transparent 2px 4px);
 }
 
+/* petla wlaczona: "marching ants" - ruchoma przerywana obwodka wokol zaznaczenia */
+#waveform.looping ::part(region),
+#waveform.loop-all {
+  --ant: var(--red, var(--fg));
+  background-image:
+    linear-gradient(90deg, var(--ant) 50%, transparent 0),
+    linear-gradient(90deg, var(--ant) 50%, transparent 0),
+    linear-gradient(0deg, var(--ant) 50%, transparent 0),
+    linear-gradient(0deg, var(--ant) 50%, transparent 0),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--fg) 10%, transparent) 0 2px, transparent 2px 4px);
+  background-size: 12px 2px, 12px 2px, 2px 12px, 2px 12px, auto;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y, repeat;
+  background-position: 0 0, 0 100%, 0 0, 100% 0, 0 0;
+  animation: wave-ants 0.7s linear infinite;
+}
+#waveform.looping ::part(region) { border-left: none; border-right: none; }
+#waveform.loop-all { background-color: transparent; }
+@keyframes wave-ants {
+  to { background-position: 12px 0, -12px 100%, 0 -12px, 100% 12px, 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #waveform.looping ::part(region),
+  #waveform.loop-all { animation: none; }
+}
+
 #waveform ::part(region-handle) {
   width: 6px;
   border: none !important;
@@ -1748,17 +2010,33 @@ body.ready .app {
 }
 @media (max-width: 1250px) {
   .selection-info:not(.has) { display: none; } /* sama podpowiedz - chowamy, zeby nazwa dzwieku sie miescila */
-  .vol-slider { width: 72px; }
+  .player-bar .vol-slider { width: 72px; }
+}
+/* srednie okno: zakres zaznaczenia wazniejszy niz podpisy "To Forge" i "Stereo" (opis w dymku) */
+@media (max-width: 1570px) {
+  .player-bar :is(.to-forge, #mono-toggle) > span { display: none; }
+  .player-bar :is(.to-forge, #mono-toggle) { padding-left: 9px; padding-right: 9px; }
+  .player-bar .vol-slider { width: 72px; }
 }
 /* waskie okno: przelaczniki i Drag tylko jako ikony (opis zostaje w dymku), Render zawsze widoczny */
-@media (max-width: 1100px) {
+@media (max-width: 1395px) {
   .player-bar { gap: 10px; padding: 0 16px; }
   .player-bar :is(.switch, .drag-chip) > span { display: none; }
   .player-bar :is(.switch, .drag-chip) { padding-left: 9px; padding-right: 9px; }
   .player-time { min-width: 92px; font-size: 14px; }
-  .vol-slider { width: 56px; }
+  .player-bar .vol-slider { width: 56px; }
 }
 
+/* najwezsze okno: zakres zaznaczenia w calosci, skraca sie nazwa (widac ja na liscie); glosnosc: wyciszanie */
+@media (max-width: 1080px) {
+  .player-bar .vol-slider { display: none; }
+  .player-bar { gap: 7px; }
+  .player-bar .player-name { flex-shrink: 60; }
+  .player-bar .selection-info.has { flex-shrink: 0; }
+}
+@media (max-width: 960px) {
+  .player-bar { gap: 6px; padding: 0 12px; }
+}
 .selection-info.has {
   color: var(--fg);
 }
@@ -1806,6 +2084,10 @@ body.ready .app {
   opacity: 1;
   transform: translate(-50%, 0);
 }
+
+/* Forge: komunikat w naglowku - na dole zaslanialby polke z miksturami i sciezki */
+body.forge-on .toast { top: 6px; bottom: auto; padding: 6px 12px; transform: translate(-50%, -8px); }
+body.forge-on .toast.show { transform: translate(-50%, 0); }
 
 .toast.error {
   background: #2a0b0b;
@@ -1896,6 +2178,8 @@ body.ready .app {
   white-space: nowrap;
   flex: none;
 }
+
+.drag-chip.to-forge { border-style: solid; } /* klik, nie przeciaganie */
 
 .drag-chip .px-icon {
   width: 14px;
@@ -2176,6 +2460,7 @@ body.ready .app {
 }
 
 .forge-main {
+  position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -2199,6 +2484,7 @@ body.ready .app {
   min-width: 70px;
 }
 
+.forge-hint:has(.forge-pill) { height: 18px; line-height: 18px; white-space: normal; }
 .forge-hint {
   flex: 1;
   color: var(--muted);
@@ -2217,13 +2503,21 @@ body.ready .app {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--px-display);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
 .forge-clear:hover:not(:disabled),
 .forge-btn:hover { background: var(--fg); color: var(--bg); outline-color: var(--bg); }
 .forge-clear:disabled { opacity: 0.35; cursor: default; }
+
+/* male okno: przyciski ciasniej i bez sciagi ze skrotami, zeby pasek nie wchodzil pod liste sampli */
+@media (max-width: 1060px) {
+  .forge-bar { gap: 6px; }
+  .forge-bar .forge-hint { display: none; }
+  .forge-bar .forge-time { flex: 1; min-width: 56px; }
+  .forge-bar .forge-clear { padding: 4px 7px; margin-right: 0; }
+}
 
 /* AUTO SNAP: wlaczony = odwrocone kolory, kwadracik jak lampka */
 .forge-snap { margin-right: 8px; }
@@ -2307,6 +2601,10 @@ body.ready .app {
 .forge-lane::after { right: 4px; border-right: 1px solid var(--tree); }
 
 .forge-lane.hover { background: var(--line); }
+.forge-lane { counter-increment: lane; }
+.forge-lanes { counter-reset: lane; }
+.forge-lane-no { position: absolute; left: 8px; top: 6px; color: var(--faint); font-family: var(--px-display); font-size: 11px; pointer-events: none; }
+.forge-lane-no::before { content: 'L' counter(lane); }
 
 .forge-empty {
   position: absolute;
@@ -2368,11 +2666,32 @@ body.ready .app {
   outline-offset: 0;
 }
 
+.forge-clip:focus { outline: 2px solid var(--fg); }
+.forge-clip:focus-visible { z-index: 3; outline: 2px dashed var(--fg); outline-offset: 2px; }
+/* fala w ciemnym kolorze (mikstura w jasnym motywie): nazwa na wlasnym tle */
+.forge-clip.dark-wave .forge-clip-name,
+body[data-theme='studio'] .forge-clip-name { left: 4px; bottom: 4px; padding: 0 4px; background: var(--bg); text-shadow: none; }
+.forge-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* waveform rysowany tylko w widocznej czesci klipu (left/width ustawia forge.js) */
 .forge-clip-wave {
+  position: absolute;
+  top: 0;
+  left: 0;
   display: block;
-  width: 100%;
   height: 100%;
 }
+
+/* ramka klipu NAD falą: fala zajmuje cały klip, krawędzie (też przycięte, białe) zawsze widać - także po prawej */
+.forge-clip::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border: 1px solid var(--bg);
+  pointer-events: none;
+}
+.forge-clip.reversed::after { border-style: dashed; }
 
 .forge-clip-name {
   position: absolute;
@@ -2381,7 +2700,7 @@ body.ready .app {
   max-width: calc(100% - 20px);
   overflow: hidden;
   color: var(--fg);
-  font-size: 10px;
+  font-size: 12px;
   white-space: pre;
   text-overflow: ellipsis;
   pointer-events: none;
@@ -2391,9 +2710,9 @@ body.ready .app {
 /* uchwyty przyciecia: widoczne paski na brzegach klipu */
 .forge-trim {
   position: absolute;
-  top: 12px;
+  top: 14px;
   bottom: 0;
-  width: 8px;
+  width: 14px;
   cursor: ew-resize;
   opacity: 0;
   transition: opacity 0.1s;
@@ -2421,11 +2740,37 @@ body.ready .app {
 .forge-clip.selected .forge-trim { opacity: 1; }
 
 /* przyciety brzeg: ciagla biala krawedz */
-.forge-clip.cut-l { border-left: 2px solid var(--edge, var(--fg)); }
-.forge-clip.cut-r { border-right: 2px solid var(--edge, var(--fg)); }
+.forge-clip.cut-l::after { border-left: 2px solid var(--edge, var(--fg)); }
+.forge-clip.cut-r::after { border-right: 2px solid var(--edge, var(--fg)); }
+
+/* zaznaczanie prostokatem (prawy przycisk): ramka z ruchoma przerywana linia */
+.forge-marquee {
+  --ant: var(--fg);
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  background-color: color-mix(in srgb, var(--fg) 8%, transparent);
+  background-image:
+    linear-gradient(90deg, var(--ant) 50%, transparent 0),
+    linear-gradient(90deg, var(--ant) 50%, transparent 0),
+    linear-gradient(0deg, var(--ant) 50%, transparent 0),
+    linear-gradient(0deg, var(--ant) 50%, transparent 0);
+  background-size: 10px 1px, 10px 1px, 1px 10px, 1px 10px;
+  background-repeat: repeat-x, repeat-x, repeat-y, repeat-y;
+  background-position: 0 0, 0 100%, 0 0, 100% 0;
+  animation: forge-ants 0.6s linear infinite;
+}
+.forge-marquee[hidden] { display: none; }
+@keyframes forge-ants {
+  to { background-position: 10px 0, -10px 100%, 0 -10px, 100% 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .forge-marquee { animation: none; } }
+body.forge-marquee-on,
+body.forge-marquee-on * { cursor: crosshair !important; user-select: none; }
 
 .forge-fade-handle {
   position: absolute;
+  z-index: 2;
   top: -1px;
   width: 8px;
   height: 8px;
@@ -2434,6 +2779,19 @@ body.ready .app {
   border: 1px solid var(--bg);
   cursor: col-resize;
   opacity: 0;
+  transition: width 0.1s, height 0.1s, margin 0.1s;
+}
+
+/* kursor blisko brzegu klipu: uchwyt fade'u nad nim duzy i wyrazny */
+.forge-clip.near-l .forge-fade-handle.in,
+.forge-clip.near-r .forge-fade-handle.out {
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  top: -2px;
+  background: var(--red);
+  border: 2px solid var(--fg);
+  opacity: 1;
 }
 
 .forge-clip:hover .forge-fade-handle,
@@ -2444,7 +2802,11 @@ body.forge-dragging * { cursor: grabbing !important; user-select: none; }
 body[data-forge-drag='trimL'],
 body[data-forge-drag='trimL'] *,
 body[data-forge-drag='trimR'],
-body[data-forge-drag='trimR'] * { cursor: ew-resize !important; }
+body[data-forge-drag='trimR'] *,
+body[data-forge-drag='stretchL'],
+body[data-forge-drag='stretchL'] *,
+body[data-forge-drag='stretchR'],
+body[data-forge-drag='stretchR'] * { cursor: ew-resize !important; }
 
 .forge-ghost {
   position: fixed;
@@ -2455,7 +2817,7 @@ body[data-forge-drag='trimR'] * { cursor: ew-resize !important; }
   background: var(--tree);
   color: var(--fg);
   border: 1px solid var(--edge, var(--fg));
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
   pointer-events: none;
 }
@@ -2466,8 +2828,20 @@ body[data-forge-drag='trimR'] * { cursor: ew-resize !important; }
   display: flex;
   justify-content: center;
   flex: none;
-  height: 132px;
-  padding-top: 8px;
+  height: 141px; /* 47 pikseli warsztatu po 3 px */
+  margin: 0 -14px -4px -18px; /* cegly do samej ramki */
+  padding-top: 10px;
+  container-type: inline-size;
+}
+
+/* warsztat: ceglana sciana i podloga (potion-art.js) za narzedziami */
+.forge-scene {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
 }
 
 .forge-smoke {
@@ -2484,9 +2858,10 @@ body[data-forge-drag='trimR'] * { cursor: ew-resize !important; }
 
 /* ---------- smietnik i noz obok kowadla ---------- */
 .forge-trash,
-.forge-knife {
+.forge-knife,
+.forge-cabinet {
   position: absolute;
-  bottom: 4px;
+  bottom: 6px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2497,8 +2872,22 @@ body[data-forge-drag='trimR'] * { cursor: ew-resize !important; }
   color: var(--fg);
 }
 
+/* szeroko: smietnik | kowadlo | noz | szafka */
 .forge-trash { right: calc(50% + 126px + 56px); }
-.forge-knife { left: calc(50% + 126px + 44px); cursor: pointer; }
+.forge-knife { left: min(calc(50% + 126px + 36px), calc(100% - 272px)); cursor: pointer; }
+.forge-cabinet { right: 28px; cursor: pointer; }
+/* wasko: noz przechodzi pod rog kowadla, zeby po prawej zmiescila sie szafka */
+@container (max-width: 800px) {
+  .forge-trash { right: auto; left: 22px; }
+  .forge-knife { left: calc(50% - 126px - 4px); }
+  .forge-knife .forge-knife-art { width: 80px; height: 28px; }
+  .forge-cabinet { right: 18px; }
+}
+@container (max-width: 500px) {
+  .forge-trash { left: 16px; }
+  .forge-knife { left: calc(50% - 126px + 2px); }
+  .forge-cabinet { right: 6px; }
+}
 
 .forge-trash-art {
   width: 60px;
@@ -2516,10 +2905,239 @@ body[data-forge-drag='trimR'] * { cursor: ew-resize !important; }
 .forge-knife:hover .forge-knife-art { transform: translateY(-4px) rotate(-4deg); }
 
 .forge-tool-label {
+  padding: 0 4px 0 6px;
+  background: var(--bg); /* czytelne na ceglach */
   font-family: var(--px-display);
   font-size: 12px;
   letter-spacing: 2px;
 }
+
+.forge-cabinet[hidden] { display: none; }
+.forge-cabinet { gap: 2px; }
+.forge-cabinet-art {
+  width: 90px;
+  height: 114px;
+  margin-bottom: -2px;
+  image-rendering: pixelated;
+}
+.forge-cabinet .forge-tool-label { position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%); border: 1px solid var(--edge, var(--fg)); }
+.forge-cabinet .forge-tool-key { right: -8px; top: -6px; background: var(--bg); }
+.forge-cabinet:focus-visible { outline: none; }
+.forge-cabinet:focus-visible .forge-tool-label { outline: 2px dashed var(--edge, var(--fg)); outline-offset: 2px; }
+.forge-cabinet:hover .forge-tool-label,
+.forge-cabinet.open .forge-tool-label { background: var(--fg); color: var(--bg); }
+
+/* ---------- szafka z miksturami: polka z butelkami ---------- */
+.forge-potions {
+  position: absolute;
+  right: 18px;
+  bottom: 148px;
+  z-index: 7;
+  border: 2px solid var(--edge, var(--fg));
+  outline: 2px solid var(--bg);
+  background: var(--bg);
+  transition: opacity 0.12s steps(3);
+}
+.forge-potions[hidden] { display: none; }
+/* butelka w rece: szafka nie zaslania klipow */
+.forge.potion-on .forge-potions { opacity: 0.22; pointer-events: none; }
+.forge.potion-on .forge-potions:hover { opacity: 0.22; }
+
+.forge-potions-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px 2px 4px;
+  border-bottom: 2px solid var(--edge, var(--fg));
+  background: var(--fg);
+  color: var(--bg);
+}
+.forge-potions-top .forge-result-close { min-width: 24px; min-height: 24px; color: var(--bg); }
+.forge-potions-title { font-family: var(--px-display); font-size: 12px; letter-spacing: 2px; }
+
+.forge-shelf { display: flex; padding: 4px 8px 0; }
+
+.forge-potion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 84px;
+  padding: 0 0 12px;
+  background: none;
+  border: 0;
+  color: var(--fg);
+  cursor: grab;
+  touch-action: none;
+}
+/* deska polki pod butelkami: ciagla przez cala szafke */
+.forge-potion::before {
+  content: '';
+  position: absolute;
+  top: 103px;
+  left: 0;
+  right: 0;
+  height: 9px;
+  border-top: 3px solid var(--edge, var(--fg));
+  border-bottom: 3px solid var(--edge, var(--fg));
+  background: var(--bg);
+}
+.forge-potion-cell:first-child .forge-potion::before { left: -8px; }
+.forge-potion-cell:last-child .forge-potion::before { right: -8px; }
+.forge-potion-cell { display: flex; flex-direction: column; align-items: center; }
+.forge-potion-art { position: relative; width: 84px; height: 108px; image-rendering: pixelated; }
+.forge-potion:focus-visible { outline: 2px dashed var(--potion); outline-offset: -2px; }
+
+.forge-potions-note {
+  margin: 0;
+  padding: 5px 10px 7px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+/* wlasne mieszanki: male kolby na koncu polki */
+.forge-potion.forge-brew { width: 52px; cursor: grab; }
+.forge-brew .forge-potion-art { width: 42px; height: 108px; }
+.forge-potion.forge-brew:hover .forge-potion-art { transform: translateY(-6px); }
+.forge-potion.forge-brew:focus-visible { outline-color: var(--fg); }
+.forge-brew-ghost { position: fixed; z-index: 60; width: 42px; height: 108px; margin: -90px 0 0 -21px; image-rendering: pixelated; pointer-events: none; }
+.forge-potions-roll { display: grid; place-items: center; width: 26px; height: 24px; margin-left: auto; color: var(--bg); }
+.forge-potions-roll .px-icon { width: 18px; height: 18px; }
+.forge-potions-roll:hover { background: var(--bg); color: var(--fg); }
+.forge-potions-roll:focus-visible { outline: 2px dashed var(--bg); outline-offset: -2px; }
+.docked .forge-potions-roll { color: var(--fg); }
+.docked .forge-potions-roll:hover { background: var(--fg); color: var(--bg); }
+
+/* render w miejscu: klip miga, dopoki plik sie zapisuje */
+.forge-clip.rendering { animation: clip-render 0.4s steps(2) infinite; }
+@keyframes clip-render { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .forge-clip.rendering { animation: none; opacity: 0.6; } }
+.forge-var { min-width: 34px; }
+
+/* polka w ukladzie, miedzy sciezkami a kowadlem - niczego nie zaslania (dockCabinet w forge.js) */
+.forge-potions.docked { position: relative; right: auto; bottom: auto; flex: none; overflow: hidden; border-width: 2px 0 0; outline: 0; margin: 0 -14px 0 -18px; }
+.forge.potion-on .forge-potions.docked { opacity: 1; }
+.docked .forge-potions-title,
+.docked .forge-potions-note { display: none; }
+.docked .forge-potions-top { position: absolute; top: 4px; right: 6px; z-index: 1; flex-direction: column; gap: 6px; padding: 0; border: 0; background: none; }
+.docked .forge-potions-roll { margin: 0; }
+.docked .forge-potions-top .forge-result-close { color: var(--fg); }
+.docked .forge-shelf { justify-content: center; padding: 4px 30px 0; }
+.docked .forge-potion-cell:first-child .forge-potion::before { left: -2000px; }
+.docked .forge-potion-cell:last-child .forge-potion::before { right: -2000px; }
+/* male okno: mniejsze butelki */
+@media (max-width: 1060px), (max-height: 720px) {
+  .docked .forge-shelf { padding-top: 0; }
+  .forge-potion { width: 72px; }
+  .forge-potion-art { width: 56px; height: 72px; }
+  .forge-potion.forge-brew { width: 38px; }
+  .forge-brew .forge-potion-art { width: 28px; height: 72px; }
+  .forge-potion::before { top: 69px; height: 2px; border-width: 2px 0 0; }
+  .forge-potion { padding: 0 0 6px; }
+}
+
+/* butelka w rece (rysowana na kanwie nad wszystkim) */
+.forge.potion-on,
+.forge.potion-on * { cursor: none !important; }
+.forge-pour {
+  position: absolute;
+  top: 0;
+  left: 0;
+  image-rendering: pixelated;
+}
+.forge-pour-tip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 112px;
+  padding: 5px 8px;
+  border: 2px solid var(--edge, var(--fg));
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--px-display);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.forge-pour-tip[hidden] { display: none; }
+.forge-pour-tip b { font-weight: 400; }
+.forge-pour-bar { height: 8px; border: 1px solid var(--edge, var(--fg)); }
+.forge-pour-bar { position: relative; }
+.forge-pour-bar i { display: block; height: 100%; background: var(--potion); }
+/* kreski na 25, 50 i 75%: tam strumien na chwile staje */
+.forge-pour-bar::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(25% - 1px), var(--fg) 0 25%, transparent 0 calc(50% - 1px), var(--fg) 0 50%, transparent 0 calc(75% - 1px), var(--fg) 0 75%, transparent 0); }
+.forge-pour-sub { color: var(--muted); font-family: var(--px); font-size: 11px; }
+
+/* klip, na ktory poleci */
+.forge-clip.pour-target { z-index: 2; outline: 2px dashed var(--potion); outline-offset: 2px; }
+
+/* wybrzmiewanie za koncem klipu */
+.forge-tail {
+  position: absolute;
+  top: 0;
+  image-rendering: pixelated;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* znaczek: co wylano na klip */
+.forge-badge {
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 24px;
+  padding: 0 4px;
+  border: 1px solid var(--edge, var(--fg));
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--px-display);
+  font-size: 11px;
+  cursor: pointer;
+}
+.forge-badge canvas { width: 18px; height: 20px; image-rendering: pixelated; }
+/* waski klip: znaczek wystaje poza jego brzegi */
+.forge-badge.tiny { right: auto; left: 50%; padding: 0 2px; transform: translateX(-50%); }
+.forge-clip:has(.forge-badge.tiny):hover { z-index: 4; }
+.forge-badge:hover { outline: 1px solid var(--edge, var(--fg)); }
+
+.forge-mix {
+  position: absolute;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border: 2px solid var(--edge, var(--fg));
+  outline: 2px solid var(--bg);
+  background: var(--bg);
+}
+.forge-mix-row { display: flex; align-items: center; gap: 8px; }
+.forge-mix-row.off .forge-mix-val,
+.forge-mix-row.off .forge-mix-on { opacity: 0.4; }
+.forge-mix-on,
+.forge-mix-btn { padding: 2px 4px; background: none; border: 0; color: var(--fg); font-family: var(--px-display); font-size: 12px; cursor: pointer; }
+.forge-mix-on canvas { display: block; width: 27px; height: 30px; image-rendering: pixelated; }
+.forge-mix-btn { min-width: 24px; min-height: 24px; }
+.forge-mix-on:focus-visible,
+.forge-mix-btn:focus-visible { outline: 2px dashed var(--potion, var(--fg)); }
+.forge-mix-btn:hover:not(:disabled) { background: var(--fg); color: var(--bg); }
+.forge-mix-btn:disabled { opacity: 0.25; cursor: default; }
+.forge-mix-slider { width: 120px; }
+.forge-mix-val { width: 40px; font-family: var(--px-display); font-size: 12px; text-align: right; }
+.forge-mix-acts { display: flex; justify-content: flex-end; gap: 6px; margin-top: 2px; }
+.forge-mix-wash { font-size: 11px; white-space: nowrap; }
+.forge-mix-dry { touch-action: none; }
+.forge-mix-dry.on { background: var(--fg); color: var(--bg); }
+
+/* skroty w pasku: pigulki, ktore w waskim oknie po prostu sie nie mieszcza (zamiast ucietego zdania) */
+.forge-pill { display: inline-block; margin-right: 14px; font-size: 11px; letter-spacing: 0.5px; }
+.forge-pill b { color: var(--fg); font-weight: 400; }
 
 .forge-tool-key {
   position: absolute;
@@ -2528,7 +3146,7 @@ body[data-forge-drag='trimR'] * { cursor: ew-resize !important; }
   padding: 1px 4px 0;
   border: 2px solid var(--edge, var(--fg));
   font-family: var(--px-display);
-  font-size: 10px;
+  font-size: 12px;
 }
 
 /* noz w rece: na miejscu zostaje tylko cien, kursor = noz */
@@ -2562,7 +3180,8 @@ body[data-forge-drag='trimR'] * { cursor: ew-resize !important; }
 }
 
 .forge-clip.to-trash { opacity: 0.35; }
-.forge-trash.open .forge-trash-art { transform: translateY(-2px); }
+.forge-trash-art { transition: transform 0.12s var(--ease); }
+.forge-trash.open .forge-trash-art { transform: translateY(-4px) scale(1.15); }
 .forge-trash.gulp .forge-trash-art { animation: trash-gulp 0.3s steps(3); }
 
 @keyframes trash-gulp {
@@ -2766,7 +3385,7 @@ body.forge-on .forge-brand { display: block; }
 
 .forge-voice-val {
   text-align: right;
-  font-size: 11px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -2806,7 +3425,7 @@ body.forge-on .forge-brand { display: block; }
 
 .forge-voice-help {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -2848,7 +3467,7 @@ body.forge-on .forge-brand { display: block; }
   padding: 10px 18px 4px;
   color: var(--muted);
   font-family: var(--px-display);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 2px;
   text-transform: uppercase;
 }
@@ -2864,6 +3483,71 @@ body.forge-on .forge-brand { display: block; }
 
 .forge-item:hover { background: var(--line); }
 .forge-item.playing { box-shadow: inset 3px 0 0 var(--red); }
+.forge-item.picked { background: color-mix(in srgb, var(--fg) 14%, transparent); box-shadow: inset 3px 0 0 var(--fg); }
+.forge-item.picked.playing { box-shadow: inset 3px 0 0 var(--red); }
+
+/* pod lista: podglad odsluchiwanego sampla + glosnosc Forge */
+.forge-preview {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 14px 10px 18px;
+  border-top: 2px solid var(--line);
+}
+.forge-preview-box { position: relative; }
+.forge-preview-wave {
+  display: block;
+  width: 100%;
+  height: 44px;
+  cursor: pointer;
+  image-rendering: pixelated;
+}
+.forge-preview-head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--red);
+  pointer-events: none;
+}
+.forge-preview-name {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.forge-volume {
+  display: grid;
+  grid-template-columns: auto 1fr 38px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.forge-volume-label { color: var(--muted); font-family: var(--px-display); font-size: 12px; letter-spacing: 1px; }
+
+/* VOICE: wygenerowane pliki */
+.forge-voice-files {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.forge-voice-file {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  cursor: grab;
+  user-select: none;
+}
+.forge-voice-file:hover { border-color: var(--fg); }
+.forge-voice-file.playing { border-color: var(--red); }
+.forge-voice-wave { display: block; width: 100%; height: 28px; image-rendering: pixelated; }
 
 .forge-item-name {
   overflow: hidden;
@@ -2875,7 +3559,7 @@ body.forge-on .forge-brand { display: block; }
 .forge-item-sub {
   overflow: hidden;
   color: var(--muted);
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
@@ -2883,7 +3567,7 @@ body.forge-on .forge-brand { display: block; }
 .forge-none {
   padding: 10px 18px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.5;
 }
 
@@ -2932,7 +3616,7 @@ body.forge-on .forge-brand { display: block; }
   display: block;
   margin-bottom: 6px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .forge-cats {
@@ -2950,7 +3634,7 @@ body.forge-on .forge-brand { display: block; }
 
 .forge-cat-title {
   font-family: var(--px-display);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .forge-check {
@@ -2998,7 +3682,7 @@ body.forge-on .forge-brand { display: block; }
   background: none;
   border: 1px solid transparent;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -3099,7 +3783,7 @@ body.forge-on .forge-brand { display: block; }
   position: fixed;
   inset: 0;
   z-index: 95;
-  pointer-events: none; /* klikac mozna w cala appke - kroki sa interaktywne */
+  pointer-events: none; /* kliki przepuszcza tylko tutorial.js (dymek + element w krokach "sprobuj") */
   animation: tour-in 0.2s var(--ease);
 }
 .tour.out { opacity: 0; transition: opacity 0.2s var(--ease); }
@@ -3126,6 +3810,8 @@ body.forge-on .forge-brand { display: block; }
   transition: left 0.18s var(--ease), top 0.18s var(--ease);
 }
 .tour-card.in { animation: tour-pop 0.22s var(--ease); }
+.tour-card.nudge { animation: tour-nudge 0.3s steps(4); }
+@keyframes tour-nudge { 0%, 100% { translate: 0 0; } 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
 @keyframes tour-pop { from { transform: translateY(6px); opacity: 0; } to { transform: none; opacity: 1; } }
 
 .tour-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
@@ -3246,7 +3932,7 @@ body.forge-on .forge-brand { display: block; }
 .update-badge {
   flex: none;
   padding: 1px 6px;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   color: #06140a;
   background: var(--owned);
@@ -3305,7 +3991,7 @@ body.side-resizing { cursor: col-resize; user-select: none; }
 /* tag "Purchased" w wierszu listy - mniejszy */
 .row .owned-tag {
   padding: 1px 6px 1px 4px;
-  font-size: 11px;
+  font-size: 12px;
   box-shadow: none;
 }
 
@@ -3317,7 +4003,7 @@ body.side-resizing { cursor: col-resize; user-select: none; }
   height: 34px;
   padding: 8px 14px 4px;
   color: var(--fg);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1px;
   cursor: pointer;
   user-select: none;
@@ -3373,3 +4059,200 @@ body.side-resizing { cursor: col-resize; user-select: none; }
 .about-update-msg { min-height: 16px; color: var(--muted); font-size: 12px; text-align: center; }
 .about-update-msg.ok { color: var(--owned); }
 .about-update-msg.bad { color: var(--danger); }
+
+/* ---------- Forge: drag-out i pasek po wykuciu (ADD TO GARDEN / SHOW IN LIBRARY) ---------- */
+.forge-dragout { cursor: grab; }
+.forge-dragout:active { cursor: grabbing; }
+
+.forge-result {
+  flex: none;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border: 2px solid var(--edge, var(--fg));
+  box-shadow: 4px 4px 0 0 var(--shadow);
+  background: var(--bg);
+  animation: px-in 0.25s var(--ease) both;
+}
+.forge-result-row { display: flex; align-items: center; gap: 10px; }
+.forge-result-label { flex: 1; min-width: 0; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.forge-result-label b { color: var(--fg); font-weight: 500; }
+.forge-result-grip {
+  padding: 4px 8px;
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--px-display);
+  font-size: 12px;
+  cursor: grab;
+  user-select: none;
+}
+.forge-result-grip:active { cursor: grabbing; }
+.forge-result-btn.done { background: var(--fg); color: var(--bg); }
+.forge-result-close {
+  padding: 0 6px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+}
+.forge-result-close:hover { color: var(--fg); }
+
+.forge-tag-picker { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--muted); }
+.forge-tag-picker[hidden] { display: none; }
+.forge-tag-rows { display: flex; flex-wrap: wrap; gap: 8px; }
+.forge-tag-row { display: flex; align-items: center; gap: 2px; }
+.forge-tag-select { min-width: 130px; max-width: 200px; }
+.forge-tag-picker-row { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.forge-tag-foot { display: flex; align-items: center; gap: 12px; margin-top: 10px; }
+.forge-tag-foot .forge-error { flex: 1; margin: 0; }
+.forge-tag-foot .forge-go { margin-left: auto; }
+.forge-link {
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.forge-link:hover { color: var(--fg); }
+
+/* ---------- Menu pod prawym przyciskiem ---------- */
+.ctx-menu {
+  position: fixed;
+  z-index: 96; /* nad samouczkiem (95): krok "prawy klik" */
+  display: flex;
+  flex-direction: column;
+  min-width: 190px;
+  padding: 4px;
+  border: 2px solid var(--edge, var(--fg));
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+.ctx-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  color: var(--fg);
+  text-align: left;
+  cursor: pointer;
+}
+.ctx-item:hover,
+.ctx-item:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+
+/* ---------- Library -> Add to garden ---------- */
+.garden-add-panel { width: min(560px, 100%); }
+.garden-add-body { display: flex; flex-direction: column; gap: 12px; }
+.garden-add-body > label { display: flex; flex-direction: column; gap: 6px; }
+.garden-add-name { height: 38px; }
+.garden-add-note { margin: 0; color: var(--muted); font-size: 13px; }
+.garden-add-msg { min-height: 18px; margin: 0; color: var(--muted); font-size: 13px; }
+.garden-add-msg.error { color: var(--danger); }
+.tour-stuck { padding: 6px 4px; color: var(--muted); font-size: 12px; text-decoration: underline; cursor: pointer; }
+.tour-stuck:hover { color: var(--fg); }
+.tour-card:focus { outline: none; }
+
+/* ---------- Pierwszy start: 3 plansze (motyw, imie, mail) ---------- */
+.onb-steps { display: flex; justify-content: center; gap: 8px; margin: 0 0 10px; }
+.onb-steps i { width: 26px; height: 6px; background: var(--line); }
+.onb-steps i.on { background: var(--red); }
+.welcome-foot[hidden] { display: none; }
+.knight-skip {
+  padding: 10px 18px;
+  border: 2px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--px-display);
+  font-size: 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.knight-skip:hover,
+.knight-skip:focus-visible { border-color: var(--fg); color: var(--fg); outline: none; }
+.knight-skip[hidden] { display: none; }
+
+/* ---------- Konto przy odbiorze ze sklepu ---------- */
+.account-gate-panel { width: min(460px, 100%); }
+.account-gate-body { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.account-gate-castle { width: 64px; }
+.account-gate-title { margin: 0; font-family: var(--px-display); font-size: 18px; font-weight: 400; text-transform: uppercase; }
+.account-gate-sub { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.account-gate-body .knight-input { width: 100%; }
+.account-gate-body .knight-input[hidden] { display: none; }
+
+
+/* ---------- Ogrod: szukanie we wszystkim + drzewo / lista (naglowek) ---------- */
+.garden-tools { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-width: 0; max-width: 560px; margin: 0 auto; }
+.garden-tools[hidden] { display: none; }
+.garden-search-box { flex: 1 1 auto; min-width: 0; }
+.garden-search-box .px-input { width: 100%; height: 36px; box-sizing: border-box; }
+.view-toggle { display: flex; flex: none; border: 2px solid var(--edge, var(--fg)); box-shadow: 3px 3px 0 0 var(--shadow); }
+.view-btn { display: grid; place-items: center; width: 34px; height: 32px; color: var(--muted); }
+.view-btn + .view-btn { border-left: 2px solid var(--edge, var(--fg)); }
+.view-btn .px-icon { width: 16px; height: 16px; }
+.view-btn:hover { color: var(--fg); background: var(--hover); }
+.view-btn[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+.view-btn:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }
+@media (max-width: 900px) { .garden-tools { max-width: none; } .result-count { display: none; } #theme-btn { margin-left: auto; } }
+
+/* sekcje w wynikach szukania */
+.row-section { display: flex; align-items: baseline; gap: 10px; padding: 18px 12px 8px; font-family: var(--px-display); font-size: 13px; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid var(--edge, var(--fg)); list-style: none; }
+.row-section:first-child { padding-top: 6px; }
+.row-section-count { color: var(--faint); }
+
+/* ---------- Akcje przy najechaniu na wiersz: Drag (+ Garden przy wlasnych plikach) ---------- */
+.row { position: relative; }
+.row-actions { position: absolute; right: 10px; top: 50%; translate: 0 -50%; display: none; align-items: center; gap: 6px; }
+.row.playable:hover .row-actions, .row.active .row-actions, .row:focus-within .row-actions { display: flex; }
+.row-grip, .row-garden { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; font-family: var(--px-display); font-size: 12px; text-transform: uppercase; background: var(--bg); color: var(--fg); border: 2px solid var(--edge, var(--fg)); box-shadow: 2px 2px 0 0 var(--shadow); }
+.row-grip { cursor: grab; border-style: dashed; }
+.row-grip .px-icon, .row-garden .px-icon { width: 12px; height: 12px; }
+.row-garden:hover { background: var(--fg); color: var(--bg); }
+.row.active .row-grip, .row.active .row-garden { background: var(--bg); color: var(--fg); }
+
+/* ---------- Podpowiedzi w kontekscie ---------- */
+.hint { position: fixed; z-index: 60; display: flex; align-items: center; gap: 12px; max-width: 340px; padding: 10px 12px; background: var(--fg); color: var(--bg); box-shadow: 4px 4px 0 0 var(--shadow); font-size: 14px; line-height: 1.35; animation: hint-in 0.18s var(--ease); }
+.hint::after { content: ''; position: absolute; left: var(--arrow, 50%); bottom: -7px; translate: -50% 0; border: 7px solid transparent; border-bottom: 0; border-top-color: var(--fg); }
+.hint.inside::after { display: none; }
+.hint.below::after { bottom: auto; top: -7px; border: 7px solid transparent; border-top: 0; border-bottom-color: var(--fg); }
+.hint-text { flex: 1 1 auto; }
+.hint-close { flex: none; padding: 4px 8px; font-family: var(--px-display); font-size: 12px; text-transform: uppercase; color: var(--bg); border: 2px solid var(--bg); }
+.hint-close:hover { background: var(--bg); color: var(--fg); }
+@keyframes hint-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .hint { animation: none; } }
+
+/* ---------- Pytanie o statystyki (po kilku dniach, wszystko odznaczone) ---------- */
+.privacy-card { position: fixed; z-index: 55; left: 20px; bottom: 20px; width: min(380px, calc(100vw - 40px)); padding: 16px 18px; background: var(--bg); color: var(--fg); border: 2px solid var(--edge, var(--fg)); box-shadow: 5px 5px 0 0 var(--shadow); font-size: 14px; }
+.privacy-title { font-family: var(--px-display); font-size: 15px; text-transform: uppercase; margin-bottom: 6px; }
+.privacy-text { margin: 0 0 10px; color: var(--muted); line-height: 1.4; }
+.privacy-opt { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; line-height: 1.35; cursor: pointer; }
+.privacy-opt input { flex: none; margin-top: 2px; accent-color: var(--fg); width: 16px; height: 16px; }
+.privacy-btns { display: flex; gap: 10px; margin-top: 14px; }
+
+/* ---------- Motyw jednym kliknieciem ---------- */
+.theme-menu { position: fixed; z-index: 70; display: flex; flex-direction: column; min-width: 200px; padding: 6px; background: var(--bg); border: 2px solid var(--edge, var(--fg)); box-shadow: 4px 4px 0 0 var(--shadow); }
+.theme-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; text-align: left; font-size: 14px; }
+.theme-item:hover, .theme-item:focus-visible { background: var(--hover); outline: none; }
+.theme-item.on { box-shadow: inset 3px 0 0 var(--red); }
+.theme-swatch { width: 18px; height: 18px; flex: none; background: var(--bg); border: 3px solid var(--fg); box-shadow: inset 0 -6px 0 var(--muted); }
+
+/* pusty ogrod: sadzenie darmowych dzwiekow */
+.garden-empty.planting .scan-bar { width: min(320px, 70%); margin: 16px auto 0; }
+.store-btns #store-keep[hidden] { display: none; }
+
+/* Forge w waskim oknie: przyciski sie nie lamia */
+.forge-clear { white-space: nowrap; }
+.forge-none-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.forge-none-btns button { font-size: 12px; }
+
+.shop-zip { align-self: flex-start; text-align: left; }
+/* sklep: "Free" jako osobny przelacznik */
+.shop-chip-free { margin-left: 12px; }
+.set-danger .set-title { color: var(--danger); }
+#set-email-row[hidden] { display: none; }
+
+/* fokus z klawiatury zawsze widoczny (WCAG 2.4.7); elementy z wlasnym stylem fokusu nadpisuja to nizej/wyzej */
+:where(button, a, [tabindex], input[type=checkbox], summary):focus-visible { outline: 2px solid var(--red); outline-offset: 2px; }

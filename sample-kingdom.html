@@ -117,10 +117,10 @@ html.js .rv.in{opacity:1;transform:none}
 .pfoot{display:flex;align-items:stretch;justify-content:space-between;border-top:1px solid var(--line);min-height:72px}
 .pfoot p{margin:0;padding:12px 16px;color:var(--muted);font-size:15px;line-height:1.5}.pfoot b{display:block;color:var(--ink);font:700 17px/1.4 var(--display)}
 .free{flex:none;display:grid;place-items:center;padding:0 20px;background:#5fd37a;color:#000;font:800 18px var(--display);text-transform:uppercase}
-.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.themes{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}.themes figure{grid-column:span 3}.themes figure:nth-child(-n+3){grid-column:span 4}
 .themes figure{margin:0}.themes img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
 .themes figcaption{margin-top:8px;color:var(--muted);font-size:15px}
-@media (max-width:820px){.packs,.themes{grid-template-columns:repeat(2,1fr);gap:14px}.pfoot{flex-direction:column}.free{padding:6px 16px;place-items:center start}}
+@media (max-width:820px){.packs,.themes{grid-template-columns:repeat(2,1fr);gap:14px}.themes figure,.themes figure:nth-child(-n+3){grid-column:auto}.themes figure:last-child{grid-column:1/-1}.pfoot{flex-direction:column}.free{padding:6px 16px;place-items:center start}}
 @media (max-width:420px){.packs{grid-template-columns:1fr}.pfoot{flex-direction:row}.free{padding:0 20px;place-items:center}}
 .faq{max-width:820px}
 .faq details{border-top:1px solid rgba(127,127,127,.3);padding:16px 0}
@@ -228,7 +228,7 @@ html.js .rv.in{opacity:1;transform:none}
 
   <section id="themes" data-tile="Themes" style="padding-top:32px">
     <div class="wrap">
-      <h2 class="rv">Six looks, one castle</h2>
+      <h2 class="rv">Seven looks, one castle</h2>
       <div class="themes rv">
         <figure><img src="assets/img/sk-theme-night.jpg" alt="The garden in the Night theme" width="960" height="578" loading="lazy"><figcaption>Night</figcaption></figure>
         <figure><img src="assets/img/sk-theme-ultra.jpg" alt="The garden in the Ultra Dark theme" width="960" height="578" loading="lazy"><figcaption>Ultra Dark</figcaption></figure>
@@ -236,6 +236,7 @@ html.js .rv.in{opacity:1;transform:none}
         <figure><img src="assets/img/sk-theme-amber.jpg" alt="The garden in the Amber theme" width="960" height="578" loading="lazy"><figcaption>Amber</figcaption></figure>
         <figure><img src="assets/img/sk-theme-green.jpg" alt="The garden in the Green theme" width="960" height="578" loading="lazy"><figcaption>Green</figcaption></figure>
         <figure><img src="assets/img/sk-theme-studio.jpg" alt="The garden in the Studio theme" width="960" height="578" loading="lazy"><figcaption>Studio</figcaption></figure>
+        <figure><img src="assets/img/sk-theme-pink.jpg" alt="The garden in the Pastel Pink theme, with a shiny circle under the cursor" width="960" height="578" loading="lazy"><figcaption>Pastel Pink</figcaption></figure>
       </div>
     </div>
   </section>

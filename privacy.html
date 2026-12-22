@@ -147,13 +147,14 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
       <p>An account is optional. You can create one with your email (for example with <em>Keep it on any computer</em> after a purchase, or in <em>Settings → Account</em>), so your packs stay in one place and you can get them back on another computer with <em>Sync my packs</em>. There is no password: we email you a 6-digit code. Your knight name is not part of the account – it stays on your computer. We store:</p>
       <ul>
         <li>your email and when the account was created and last signed in,</li>
-        <li>the sign-in codes in a one-way hashed form only, deleted after 10 minutes,</li>
+        <li>the sign-in codes in a one-way hashed form only; a code stops working after 10 minutes and its record is deleted within 48 hours,</li>
         <li>a hashed session key for each app that is signed in (the key itself stays in <em>account.json</em> next to the app), and when it was last used,</li>
         <li>which purchases and promo codes belong to the account.</li>
       </ul>
       <p><strong>Why:</strong> to let you sign in and restore your packs. <strong>Legal basis:</strong> performing the contract with you (Art. 6(1)(b) GDPR).<br>
       <strong>How long:</strong> until you delete the account. You can do it yourself in the app: <em>Settings → Account → Delete my account</em> removes the account, its sign-ins and its newsletter entry at once. Purchase records (with the PayPal details listed in <em>Buying a sound pack</em>) stay for the time the tax law requires, but are no longer linked to the account. You can also email <strong>ambroziak.praca@gmail.com</strong> from the account address and we delete it within 30 days. A session that has not been used for a year is removed automatically; <em>Sign out</em> removes it at once, and you can choose to remove the downloaded packs from that computer too (useful on a shared computer). Purchase records follow the rules in <em>Buying a sound pack</em>.<br>
       The code emails are sent by Resend (see below).</p>
+      <p>When we email you a sign-in code or a newsletter confirmation, we also store a one-way hash of your IP address (not the address itself) and the time, without your email, so that one network cannot use up all the emails we can send in a day. Legal basis: our legitimate interest in preventing abuse (Art. 6(1)(f) GDPR). The hash is deleted within 48 hours.</p>
 
       <h3>Promo codes</h3>
       <p>When you redeem a promo code, our server stores the code, the random install ID of the app and the time (and your account email, if you are signed in), so that each code is used only as many times as allowed. Kept as long as the promo code exists. Legal basis: performing the contract (Art. 6(1)(b) GDPR).</p>

@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jakub Ambroziak – Sound Designer</title>
 <meta name="description" content="Sound designer specialised in Unreal Engine 5, FMOD and Unity. Sound design, implementation and original music for games.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{
   color-scheme:dark; --bg:#000000; --surface:#0d0d0d; --ink:#F2F2F2; --muted:#9a9a9a; --line:#242424; --accent:#E6E6E6; --accent-ink:#000000; --wave:#E6E6E6;
@@ -78,6 +76,8 @@ h3{font-weight:700;font-size:24px;line-height:1.2}
 .vid figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 4px 0;font-size:16px}.vid figcaption b{font:700 20px var(--display)}.vid figcaption a{color:var(--muted)}.vid figcaption a:hover{color:var(--accent)}
 .play{width:56px;height:56px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
 .play::after{content:"";border-left:16px solid var(--accent-ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.embed{position:relative;display:grid;place-items:center;width:100%;height:100%;padding:0;border:0;background:var(--surface);color:var(--ink);cursor:pointer;overflow:hidden}.embed img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .2s}.embed:hover img{opacity:.8}.embed .play{position:relative;box-shadow:0 4px 24px rgba(0,0,0,.5)}.embed .from{position:absolute;left:14px;bottom:14px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.75);font:500 14px/1.2 var(--body)}.embed:focus-visible{outline-offset:-5px}
+.spot{height:352px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.spot iframe{width:100%;height:100%;border:0;display:block}
 .reel b{font:700 24px var(--display);display:block}
 .reel small{color:var(--muted);font-size:16px}
 .contact{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-radius:32px;padding:clamp(36px,7vw,80px)}
@@ -299,11 +299,11 @@ html.js .hero .cta{animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) 6s both}
       <p class="sub">I worked on the trailer audio for the Bulb Boy 2: Jar of Despair campaign.</p>
       <div class="trailers">
         <figure class="vid rv">
-          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/91feJlffZPQ?rel=0" title="Bulb Boy 2 PS5 trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <div class="frame"><button type="button" class="embed" data-embed="https://www.youtube-nocookie.com/embed/91feJlffZPQ?rel=0&amp;autoplay=1" data-title="Bulb Boy 2 PS5 trailer" aria-label="Play Bulb Boy 2 PS5 trailer (loads from YouTube)"><img src="assets/img/yt-91feJlffZPQ.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play"></span><span class="from">Loads from YouTube</span></button></div>
           <figcaption><b>PS Store trailer</b><a href="https://www.youtube.com/watch?v=91feJlffZPQ" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
         </figure>
         <figure class="vid rv">
-          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/7K44LIUkBSQ?rel=0" title="Bulb Boy 2 Nintendo Switch trailer" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <div class="frame"><button type="button" class="embed" data-embed="https://www.youtube-nocookie.com/embed/7K44LIUkBSQ?rel=0&amp;autoplay=1" data-title="Bulb Boy 2 Nintendo Switch trailer" aria-label="Play Bulb Boy 2 Nintendo Switch trailer (loads from YouTube)"><img src="assets/img/yt-7K44LIUkBSQ.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play"></span><span class="from">Loads from YouTube</span></button></div>
           <figcaption><b>Nintendo Switch Shop trailer</b><a href="https://www.youtube.com/watch?v=7K44LIUkBSQ" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
         </figure>
       </div>
@@ -315,11 +315,11 @@ html.js .hero .cta{animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) 6s both}
       <h2 class="rv">Showreel</h2>
       <div class="reels">
         <figure class="vid rv">
-          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/Iszzl9UrgJ4?rel=0" title="Showreel 1" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <div class="frame"><button type="button" class="embed" data-embed="https://www.youtube-nocookie.com/embed/Iszzl9UrgJ4?rel=0&amp;autoplay=1" data-title="Showreel 1" aria-label="Play Showreel 1 (loads from YouTube)"><img src="assets/img/yt-Iszzl9UrgJ4.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play"></span><span class="from">Loads from YouTube</span></button></div>
           <figcaption><b>Showreel 1</b><a href="https://www.youtube.com/watch?v=Iszzl9UrgJ4" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
         </figure>
         <figure class="vid rv">
-          <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/ieSkg4V7SKk?rel=0" title="Showreel 2" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+          <div class="frame"><button type="button" class="embed" data-embed="https://www.youtube-nocookie.com/embed/ieSkg4V7SKk?rel=0&amp;autoplay=1" data-title="Showreel 2" aria-label="Play Showreel 2 (loads from YouTube)"><img src="assets/img/yt-ieSkg4V7SKk.jpg" alt="" width="1280" height="720" loading="lazy"><span class="play"></span><span class="from">Loads from YouTube</span></button></div>
           <figcaption><b>Showreel 2</b><a href="https://www.youtube.com/watch?v=ieSkg4V7SKk" target="_blank" rel="noopener">Open on YouTube</a></figcaption>
         </figure>
       </div>
@@ -329,7 +329,8 @@ html.js .hero .cta{animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) 6s both}
   <section id="music" data-tile="Music">
     <div class="wrap">
       <h2 class="rv">Music</h2>
-      <iframe style="border-radius:12px" src="https://open.spotify.com/embed/artist/4ZvK5LOX4M5kQDNmfA6psg?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <div class="spot"><button type="button" class="embed" data-embed="https://open.spotify.com/embed/artist/4ZvK5LOX4M5kQDNmfA6psg?utm_source=generator&amp;theme=0" data-title="Jakub Ambroziak on Spotify" aria-label="Show the Spotify player (loads from Spotify)"><span class="play"></span><span class="from">Show the player · loads from Spotify</span></button></div>
+      <p class="sub" style="margin:14px 4px 0;font-size:16px"><a href="https://open.spotify.com/artist/4ZvK5LOX4M5kQDNmfA6psg" target="_blank" rel="noopener">Open on Spotify</a></p>
     </div>
   </section>
 
@@ -365,6 +366,20 @@ html.js .hero .cta{animation:fadeUp 1s cubic-bezier(.2,.7,.2,1) 6s both}
   },{threshold:.12,rootMargin:'0px 0px -6% 0px'});
   document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
 })();
+</script>
+<script>
+// YouTube and Spotify load only after a click (nothing is sent to them before)
+document.querySelectorAll('.embed').forEach(function(b){
+  b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.title=b.getAttribute('data-title');
+    f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    f.allowFullscreen=true;
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.src=b.getAttribute('data-embed');
+    b.replaceWith(f); f.focus();
+  });
+});
 </script>
 </body>
 </html>

@@ -84,7 +84,7 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
   <div class="wrap">
     <article class="policy">
       <h1>Privacy Policy</h1>
-      <p class="updated"><em>Last updated: 15 December 2026</em></p>
+      <p class="updated"><em>Last updated: 22 December 2026</em></p>
 
       <p>This policy explains what personal data is processed when you visit <strong>ambroziaksound.pl</strong> or use the <strong>Sample Kingdom</strong> desktop app, why, and what your rights are.</p>
 
@@ -95,7 +95,7 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
       <h2>Sample Kingdom app</h2>
 
       <h3>Stays on your computer</h3>
-      <p>Your knight name, settings, library folders, forged sounds, licences and purchased packs are stored only in files on your computer (on Windows next to the app, on Mac in <em>~/Library/Application Support/Sample Kingdom</em>; “next to the app” below means this folder). They are never sent anywhere. Your sound files never leave your computer.</p>
+      <p>Your knight name, settings, library folders, forged sounds, licences and purchased packs are stored only in files on your computer (on Windows next to the app, on Mac in <em>~/Library/Application Support/Sample Kingdom</em>; “next to the app” below means this folder). They stay there, with two exceptions that start with you: your knight name is sent if you sign up for news about new packs, and your licences and promo code are sent when you use an account, so your packs can be linked to it (both described below). Your sound files never leave your computer.</p>
 
       <h3>Anonymous usage stats (only if you opt in)</h3>
       <p>While the app is open it sends a short signal every 5 minutes, so we know how many people use it and which versions are still in use. The signal contains:</p>
@@ -159,6 +159,10 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
 
       <h3>Promo codes</h3>
       <p>When you redeem a promo code, our server stores the code, the random install ID of the app and the time (and your account email, if you are signed in), so that each code is used only as many times as allowed. Kept as long as the promo code exists. Legal basis: performing the contract (Art. 6(1)(b) GDPR).</p>
+      <p>We also store a one-way hash of your IP address (not the address itself), so that one network cannot use up a whole code. Legal basis: our legitimate interest in preventing abuse (Art. 6(1)(f) GDPR). The hash is deleted automatically after 90 days.</p>
+
+      <h3>Free packs</h3>
+      <p>When you claim a free pack, our server stores which pack it was, the random install ID of the app and the time (and your account email, if you are signed in), so that you can get the pack back with <em>Sync my packs</em> and we know how many people claimed it. Kept as long as the free pack is available in the app. If you delete your account, your email is removed from this record. Legal basis: performing the contract (Art. 6(1)(b) GDPR).</p>
 
       <h3>Listening, free sounds and updates</h3>
       <ul>
@@ -178,9 +182,9 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
 
       <h2>Who processes the data for us</h2>
       <ul>
-        <li><strong>Cloudflare, Inc.</strong>: runs our server and database (usage stats, feedback messages, error reports, the newsletter list, accounts, promo codes and purchase records) and stores the pack files. Data is stored in Cloudflare's European region.</li>
+        <li><strong>Cloudflare, Inc.</strong>: runs our server and database (usage stats, feedback messages, error reports, the newsletter list, accounts, promo codes, free pack claims and purchase records) and stores the pack files. Data is stored in Cloudflare's European region.</li>
         <li><strong>PayPal (Europe) S.à r.l. et Cie, S.C.A.</strong>: handles payments for sound packs (as a separate controller).</li>
-        <li><strong>Resend (Plus Five Five, Inc.)</strong>: sends the sign-in code emails (your email address and the code).</li>
+        <li><strong>Resend (Plus Five Five, Inc.)</strong>: sends our emails: sign-in codes and the link that confirms your newsletter sign-up (your email address and the content of the email).</li>
         <li><strong>GitHub, Inc.</strong>: website hosting, app downloads and the update check.</li>
       </ul>
       <p><strong>Backups:</strong> to protect purchases and accounts from loss, we keep backup copies of the database: daily copies on Cloudflare for 14 days, and copies on the developer's own computer, which no one else has access to (the last 30 are kept). When you ask us to delete your data, it disappears from the backups as the old copies are replaced by new ones.</p>

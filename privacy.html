@@ -82,7 +82,7 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
   <div class="wrap">
     <article class="policy">
       <h1>Privacy Policy</h1>
-      <p class="updated"><em>Last updated: 22 December 2026</em></p>
+      <p class="updated"><em>Last updated: 23 December 2026</em></p>
 
       <p>This policy explains what personal data is processed when you visit <strong>ambroziaksound.pl</strong> or use the <strong>Sample Kingdom</strong> desktop app, why, and what your rights are.</p>
 
@@ -93,7 +93,7 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
       <h2>Sample Kingdom app</h2>
 
       <h3>Stays on your computer</h3>
-      <p>Your knight name, settings, library folders, forged sounds, licences and purchased packs are stored only in files on your computer (on Windows next to the app, on Mac in <em>~/Library/Application Support/Sample Kingdom</em>; “next to the app” below means this folder). They stay there, with two exceptions that start with you: your knight name is sent if you sign up for news about new packs, and your licences and promo code are sent when you use an account, so your packs can be linked to it (both described below). Your sound files never leave your computer.</p>
+      <p>Your knight name, settings, library folders, forged sounds, licences and purchased packs are stored only in files on your computer (on Windows next to the app, on Mac in <em>~/Library/Application Support/Sample Kingdom</em>; “next to the app” below means this folder). They stay there, with a few exceptions that start with you: your knight name is sent if you sign up for news about new packs, and when you use an account, your licences, promo code and the potions you saved in the Forge are sent, so they can be linked to it (all described below). Your sound files never leave your computer.</p>
 
       <h3>Anonymous usage stats (only if you opt in)</h3>
       <p>While the app is open it sends a short signal every 5 minutes, so we know how many people use it and which versions are still in use. The signal contains:</p>
@@ -144,15 +144,16 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
       <p>PayPal processes the payment as a separate controller under the <a href="https://www.paypal.com/myaccount/privacy/privacyhub">PayPal Privacy Statement</a>.</p>
 
       <h3>Sound account</h3>
-      <p>An account is optional. You can create one with your email (for example with <em>Keep it on any computer</em> after a purchase, or in <em>Settings → Account</em>), so your packs stay in one place and you can get them back on another computer with <em>Sync my packs</em>. There is no password: we email you a 6-digit code. Your knight name is not part of the account – it stays on your computer. We store:</p>
+      <p>An account is optional. You can create one with your email (for example when the app offers to keep your free sounds, with <em>Keep it on any computer</em> after a purchase, or in <em>Settings → Account</em>), and the app asks for one when you get a free pack in the shop, so your sounds, packs and your own Forge potions stay in one place and you can get them back on another computer. There is no password: we email you a 6-digit code. Your knight name is not part of the account – it stays on your computer. We store:</p>
       <ul>
         <li>your email and when the account was created and last signed in,</li>
         <li>the sign-in codes in a one-way hashed form only; a code stops working after 10 minutes and its record is deleted within 48 hours,</li>
         <li>a hashed session key for each app that is signed in (the key itself stays in <em>account.json</em> next to the app), and when it was last used,</li>
-        <li>which purchases and promo codes belong to the account.</li>
+        <li>which purchases and promo codes belong to the account,</li>
+        <li>the potions you saved in the Forge (their ingredients, colour and bottle).</li>
       </ul>
-      <p><strong>Why:</strong> to let you sign in and restore your packs. <strong>Legal basis:</strong> performing the contract with you (Art. 6(1)(b) GDPR).<br>
-      <strong>How long:</strong> until you delete the account. You can do it yourself in the app: <em>Settings → Account → Delete my account</em> removes the account, its sign-ins and its newsletter entry at once. Purchase records (with the PayPal details listed in <em>Buying a sound pack</em>) stay for the time the tax law requires, but are no longer linked to the account. You can also email <strong>ambroziak.praca@gmail.com</strong> from the account address and we delete it within 30 days. A session that has not been used for a year is removed automatically; <em>Sign out</em> removes it at once, and you can choose to remove the downloaded packs from that computer too (useful on a shared computer). Purchase records follow the rules in <em>Buying a sound pack</em>.<br>
+      <p><strong>Why:</strong> to let you sign in and restore your packs and potions. <strong>Legal basis:</strong> performing the contract with you (Art. 6(1)(b) GDPR).<br>
+      <strong>How long:</strong> until you delete the account. You can do it yourself in the app: <em>Settings → Account → Delete my account</em> removes the account, its sign-ins, its saved potions and its newsletter entry at once. Purchase records (with the PayPal details listed in <em>Buying a sound pack</em>) stay for the time the tax law requires, but are no longer linked to the account. You can also email <strong>ambroziak.praca@gmail.com</strong> from the account address and we delete it within 30 days. A session that has not been used for a year is removed automatically; <em>Sign out</em> removes it at once, and you can choose to remove the downloaded packs from that computer too (useful on a shared computer). Purchase records follow the rules in <em>Buying a sound pack</em>.<br>
       The code emails are sent by Resend (see below).</p>
       <p>When we email you a sign-in code or a newsletter confirmation, we also store a one-way hash of your IP address (not the address itself) and the time, without your email, so that one network cannot use up all the emails we can send in a day. Legal basis: our legitimate interest in preventing abuse (Art. 6(1)(f) GDPR). The hash is deleted within 48 hours.</p>
 
@@ -181,7 +182,7 @@ footer a:hover,footer a[aria-current]{color:var(--ink)}
 
       <h2>Who processes the data for us</h2>
       <ul>
-        <li><strong>Cloudflare, Inc.</strong>: runs our server and database (usage stats, feedback messages, error reports, the newsletter list, accounts, promo codes, free pack claims and purchase records) and stores the pack files. Data is stored in Cloudflare's European region.</li>
+        <li><strong>Cloudflare, Inc.</strong>: runs our server and database (usage stats, feedback messages, error reports, the newsletter list, accounts and their saved potions, promo codes, free pack claims and purchase records) and stores the pack files. Data is stored in Cloudflare's European region.</li>
         <li><strong>PayPal (Europe) S.à r.l. et Cie, S.C.A.</strong>: handles payments for sound packs (as a separate controller).</li>
         <li><strong>Resend (Plus Five Five, Inc.)</strong>: sends our emails: sign-in codes and the link that confirms your newsletter sign-up (your email address and the content of the email).</li>
         <li><strong>GitHub, Inc.</strong>: website hosting, app downloads and the update check.</li>

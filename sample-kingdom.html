@@ -116,10 +116,10 @@ html.js .rv.in{opacity:1;transform:none}
 .pfoot{display:flex;align-items:stretch;justify-content:space-between;border-top:1px solid var(--line);min-height:72px}
 .pfoot p{margin:0;padding:12px 16px;color:var(--muted);font-size:15px;line-height:1.5}.pfoot b{display:block;color:var(--ink);font:700 17px/1.4 var(--display)}
 .free{flex:none;display:grid;place-items:center;padding:0 20px;background:#5fd37a;color:#000;font:800 18px var(--display);text-transform:uppercase}
-.themes{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}.themes figure{grid-column:span 3}.themes figure:nth-child(-n+3){grid-column:span 4}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .themes figure{margin:0}.themes img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line)}
 .themes figcaption{margin-top:8px;color:var(--muted);font-size:15px}
-@media (max-width:820px){.packs,.themes{grid-template-columns:repeat(2,1fr);gap:14px}.themes figure,.themes figure:nth-child(-n+3){grid-column:auto}.themes figure:last-child{grid-column:1/-1}.pfoot{flex-direction:column}.free{padding:6px 16px;place-items:center start}}
+@media (max-width:820px){.packs,.themes{grid-template-columns:repeat(2,1fr);gap:14px}.pfoot{flex-direction:column}.free{padding:6px 16px;place-items:center start}}
 @media (max-width:420px){.packs{grid-template-columns:1fr}.pfoot{flex-direction:row}.free{padding:0 20px;place-items:center}}
 .faq{max-width:820px}
 .faq details{border-top:1px solid rgba(127,127,127,.3);padding:16px 0}
@@ -190,19 +190,19 @@ html.js .rv.in{opacity:1;transform:none}
     <div class="wrap">
       <h2 class="rv">New in the app</h2>
       <div class="skills">
-        <div class="skill rv"><h3>Simple or Pro</h3><p>Pick on the first start. Simple is just the Library and the Shop, Pro has everything. Switch any time in Settings.</p></div>
-        <div class="skill rv"><h3>Shape it as you listen</h3><p>Pitch, EQ and potions right on the player bar (Pro). What you hear is what you drag out or export.</p></div>
-        <div class="skill rv"><h3>Search the whole shop</h3><p>Turn on <em>Shop packs too</em> in the Library to find and play sounds from packs you don't have yet.</p></div>
-        <div class="skill rv"><h3>Your own potions</h3><p>Save a mix in the Forge, then choose its colour and bottle. With a free account it follows you to other computers.</p></div>
-        <div class="skill rv"><h3>Folder view</h3><p>Browse your own sound folders one level at a time, or see everything in one list.</p></div>
-        <div class="skill rv"><h3>Everything Bundle</h3><p>Every paid pack in one purchase, at least 20% cheaper than buying them one by one.</p></div>
+        <div class="skill rv"><h3>Record your own</h3><p>The new REC screen takes your microphone: a live wave, several takes side by side, and noise removal that learns your room.</p></div>
+        <div class="skill rv"><h3>Sound to picture</h3><p>Open a clip of your game in the Forge and place sounds on the exact frame. The video never leaves your computer.</p></div>
+        <div class="skill rv"><h3>Keep length</h3><p>Pitch a sound down without making it longer, or stretch it without changing the pitch.</p></div>
+        <div class="skill rv"><h3>Up to 10 lanes</h3><p>Press the small + in the Forge when four lanes are not enough.</p></div>
+        <div class="skill rv"><h3>Markers and sessions</h3><p>Mark the moments that matter, save the whole Forge session and come back to it later.</p></div>
+        <div class="skill rv"><h3>Cyberpunk theme</h3><p>Neon colours, with a new shopkeeper and shop doors to match.</p></div>
       </div>
     </div>
   </section>
 
   <section id="potions" data-tile="Potions" style="padding-top:32px">
     <div class="wrap">
-      <div class="tour"><figure class="rv"><img src="assets/img/sk-potions.jpg" alt="The Forge: a red potion being poured onto a clip, two more clips already covered in green, purple and blue" width="1280" height="770" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)"><figcaption><b>Potions</b>Five bottles on the shelf, five ways to change a sound. Hold one over a clip and pour – the longer you pour, the stronger it gets. Mix colours, save the mixes you like, or roll the dice. What each one does? Pour and listen.</figcaption></figure></div>
+      <div class="tour"><figure class="rv"><img src="assets/img/sk-potions.jpg?v=047" alt="The Forge: a red potion being poured onto a clip, another clip already covered in green" width="1280" height="770" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px;border:1px solid var(--line)"><figcaption><b>Potions</b>Five bottles on the shelf, five ways to change a sound. Hold one over a clip and pour – the longer you pour, the stronger it gets. Mix colours, save the mixes you like, or roll the dice. What each one does? Pour and listen.</figcaption></figure></div>
     </div>
   </section>
 
@@ -222,7 +222,7 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="tour">
         <figure class="rv"><video class="loopvid" src="assets/video/sk-garden.mp4" poster="assets/img/sk-garden.jpg" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Garden: grabbing the free sounds, the tree growing, then opening UI › Cosy › Buttons and playing a sound"></video><figcaption><b>Garden</b>The free sounds grow on the tree, sorted by category. Hover to listen, click to open, or switch to a plain list. One search box covers the garden, your folders and the shop.</figcaption></figure>
         <figure class="rv"><video class="loopvid" src="assets/video/sk-library.mp4" poster="assets/img/sk-library.jpg" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Library: searching your own sound folder for shoot, playing a blaster sound, selecting a slice on the waveform, looping it and dragging it out"></video><figcaption><b>Library</b>All your own sound folders in one place. Search thousands of files as you type, listen, select a slice, loop it and drag it straight into your DAW, Unity or Unreal.</figcaption></figure>
-        <figure class="rv"><video class="loopvid" src="assets/video/sk-forge.mp4" poster="assets/img/sk-forge.jpg" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Forge: typing a line into the robot-voice generator, adding it to the lanes and forging a new sound"></video><figcaption><b>Forge</b>Drop samples onto the lanes, cut them with the knife, pour potions on them, then forge a new sound – or five variations of it. The Voice tab turns text into robot voices.</figcaption></figure>
+        <figure class="rv"><video class="loopvid" src="assets/video/sk-forge.mp4?v=047" poster="assets/img/sk-forge.jpg?v=047" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Forge: dropping sounds onto five lanes, lowering the pitch with Keep length, pouring potions and forging a new sound"></video><figcaption><b>Forge</b>Drop samples onto the lanes, cut them with the knife, pour potions on them, then forge a new sound – or five variations of it. The Voice tab turns text into robot voices.</figcaption></figure>
         <figure class="rv"><video class="loopvid" src="assets/video/sk-shop.mp4" poster="assets/img/sk-shop.jpg" width="1280" height="770" autoplay muted loop playsinline preload="metadata" aria-label="Shop: the doors open on a pixel-art knight and pack shelves, then the free Simple Character Movement pack is played and obtained"></video><figcaption><b>Shop</b>Listen to every pack in full quality before you get it. Simple Character Movement is free: one click and it is yours. Buy the rest with PayPal, no account needed.</figcaption></figure>
       </div>
     </div>
@@ -231,9 +231,9 @@ html.js .rv.in{opacity:1;transform:none}
   <section id="try" data-tile="Try the Forge" style="padding-top:32px">
     <div class="wrap">
       <h2 class="rv">Try the Forge in your browser</h2>
-      <p class="try-lead rv">The real Forge from the app, with 30 free sounds. Drag sounds onto the lanes, trim and layer them, open the cabinet and pour a potion, then hit FORGE!. The app adds your own sound folders, saving to WAV, drag-out into your DAW or engine, and the robot-voice generator.</p>
+      <p class="try-lead rv">The real Forge from the app, with 30 free sounds. Drag sounds onto the lanes, trim and layer them, pour a potion, right-click a clip to change its pitch, then hit FORGE! The app adds your own sound folders, recording, a video window, saving to WAV, drag-out into your DAW or engine, and the robot-voice generator.</p>
       <div class="try-box rv">
-        <button type="button" class="try-start" id="try-start"><img src="assets/img/sk-forge.jpg" alt="" width="1280" height="770" loading="lazy"><span class="btn primary">Start the Forge demo</span></button>
+        <button type="button" class="try-start" id="try-start"><img src="assets/img/sk-forge.jpg?v=047" alt="" width="1280" height="770" loading="lazy"><span class="btn primary">Start the Forge demo</span></button>
       </div>
       <p class="try-small">The demo needs a computer screen. On a phone, watch the Forge video above.</p>
     </div>
@@ -241,7 +241,7 @@ html.js .rv.in{opacity:1;transform:none}
 
   <section id="themes" data-tile="Themes" style="padding-top:32px">
     <div class="wrap">
-      <h2 class="rv">Seven looks, one castle</h2>
+      <h2 class="rv">Eight looks, one castle</h2>
       <div class="themes rv">
         <figure><img src="assets/img/sk-theme-night.jpg" alt="The garden in the Night theme" width="960" height="578" loading="lazy"><figcaption>Night</figcaption></figure>
         <figure><img src="assets/img/sk-theme-ultra.jpg" alt="The garden in the Ultra Dark theme" width="960" height="578" loading="lazy"><figcaption>Ultra Dark</figcaption></figure>
@@ -250,6 +250,7 @@ html.js .rv.in{opacity:1;transform:none}
         <figure><img src="assets/img/sk-theme-green.jpg" alt="The garden in the Green theme" width="960" height="578" loading="lazy"><figcaption>Green</figcaption></figure>
         <figure><img src="assets/img/sk-theme-studio.jpg" alt="The garden in the Studio theme" width="960" height="578" loading="lazy"><figcaption>Studio</figcaption></figure>
         <figure><img src="assets/img/sk-theme-pink.jpg" alt="The garden in the Pastel Pink theme, with a shiny circle under the cursor" width="960" height="578" loading="lazy"><figcaption>Pastel Pink</figcaption></figure>
+        <figure><img src="assets/img/sk-theme-cyber.jpg" alt="The shop in the Cyberpunk theme, with a new shopkeeper" width="960" height="578" loading="lazy"><figcaption>Cyberpunk</figcaption></figure>
       </div>
     </div>
   </section>

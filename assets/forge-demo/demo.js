@@ -65,18 +65,24 @@
     const t0 = range ? range.start : Math.min(...req.clips.map((c) => c.at));
     let total = range ? Math.max(1, Math.round((range.end - range.start) * rate)) : 0;
     const parts = await Promise.all(req.clips.map(async (c, k) => {
-      const b = bufs[k], r = c.rate > 0 ? c.rate : 1;
+      const b = bufs[k], pace = c.rate > 0 ? c.rate : 1;
+      let r = pace;
       const a = c.reverse ? Math.max(0, b.duration - c.end) : c.start, z = c.reverse ? Math.max(0, b.duration - c.start) : c.end;
       const from = Math.min(b.length - 1, Math.round(a * rate));
       const to = Math.min(b.length, Math.max(from + 1, Math.round(z * rate)));
       let ch = [];
       for (let i = 0; i < Math.min(2, b.numberOfChannels); i++) ch.push(b.getChannelData(i).slice(from, to));
       if (c.reverse) for (const d of ch) d.reverse();
+      if (c.tone > 0 && window.SKWarp && Math.abs(c.tone / pace - 1) > 1e-4) { // Keep length: wysokosc osobno od dlugosci
+        ch = await window.SKWarp.stretchAsync(ch, rate, c.tone / pace, c.tone);
+        r = c.tone;
+      }
       if (Math.abs(r - 1) > 1e-6) ch = ch.map((d) => Float32Array.from({ length: Math.max(1, Math.round(d.length / r)) }, (_, i) => {
         const p = i * r, n = Math.floor(p), f = p - n;
         return (d[n] || 0) * (1 - f) + (d[n + 1] || 0) * f;
       }));
       fades(ch, rate, Math.max(c.fadeIn || 0, 0.0005), Math.max(c.fadeOut || 0, 0.005));
+      if (c.eq && window.SKEq) ch = window.SKEq.apply(ch, rate, c.eq);
       if (wet(c)) ch = (await window.SKPotions.applyAsync(ch, rate, c.fx)).chans;
       if (channels === 2 && ch.length === 1) ch = [ch[0], ch[0]];
       const offset = Math.round((c.at - t0) * rate);
@@ -124,7 +130,51 @@
     try { window.top.location.href = APP_URL; } catch { window.open(APP_URL, '_blank', 'noopener'); }
   };
 
+  // ---------- menu klipu pod prawym przyciskiem (jak w aplikacji) ----------
+  let menuEl = null;
+  const menuOutside = (e) => { if (menuEl && !menuEl.contains(e.target)) closeMenu(); };
+  const menuKeys = (e) => {
+    const items = [...menuEl.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+    if (e.key === 'Escape') closeMenu();
+    else if (e.key === 'ArrowDown') items[(i + 1) % items.length].focus();
+    else if (e.key === 'ArrowUp') items[(i - 1 + items.length) % items.length].focus();
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+  };
+  function closeMenu() {
+    if (!menuEl) return;
+    menuEl.remove();
+    menuEl = null;
+    window.removeEventListener('pointerdown', menuOutside, true);
+    window.removeEventListener('keydown', menuKeys, true);
+    window.removeEventListener('blur', closeMenu);
+    window.removeEventListener('resize', closeMenu);
+  }
+  function openMenu(x, y, items) {
+    closeMenu();
+    menuEl = Object.assign(document.createElement('div'), { className: 'ctx-menu' });
+    menuEl.setAttribute('role', 'menu');
+    for (const item of items) {
+      const b = Object.assign(document.createElement('button'), { className: 'ctx-item' });
+      b.setAttribute('role', 'menuitem');
+      b.append(pixelIcon(item.icon), Object.assign(document.createElement('span'), { textContent: item.label }));
+      b.addEventListener('click', () => { closeMenu(); item.onClick(); });
+      menuEl.append(b);
+    }
+    document.body.append(menuEl);
+    const r = menuEl.getBoundingClientRect();
+    menuEl.style.left = `${Math.max(4, Math.min(x, innerWidth - r.width - 4))}px`;
+    menuEl.style.top = `${Math.max(4, Math.min(y, innerHeight - r.height - 4))}px`;
+    window.addEventListener('pointerdown', menuOutside, true);
+    window.addEventListener('keydown', menuKeys, true);
+    window.addEventListener('blur', closeMenu);
+    window.addEventListener('resize', closeMenu);
+    menuEl.querySelector('button').focus({ preventScroll: true });
+  }
+
   const forge = SKForge.create(root, {
+    menu: openMenu,
     sources: () => forged.concat(sources),
     groupHeader: (key) => (key === 'forged'
       ? { label: 'Forged', art: pixelIcon('forge') }
@@ -159,6 +209,7 @@
     onChange: () => {},
   });
   forge.show();
+  window.forgeDemo = forge; // do testow
 
   window.addEventListener('keydown', (e) => {
     if (forge.onKey(e)) return;
